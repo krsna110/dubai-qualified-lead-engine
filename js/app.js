@@ -444,6 +444,7 @@
         panels.forEach(function (panel) {
           const match = panel.getAttribute('data-proof-panel') === target;
           panel.hidden = !match;
+          panel.classList.toggle('is-active', match);
         });
       });
     });
@@ -775,11 +776,87 @@
   }
 
   /* =========================================================
+     EDITORIAL PARALLAX & KPI COUNT-UP
+     ========================================================= */
+  function initEditorialMotion() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+    if (parallaxEls.length) {
+      let ticking = false;
+
+      function updateParallax() {
+        ticking = false;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        parallaxEls.forEach(function (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < -60 || rect.top > vh + 60) return;
+          const range = parseFloat(el.getAttribute('data-parallax')) || 12;
+          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / (vh * 0.5);
+          const clamped = Math.max(-1, Math.min(1, centerOffset));
+          el.style.setProperty('--parallax-y', (clamped * range).toFixed(2) + 'px');
+        });
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateParallax);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      updateParallax();
+    }
+
+    const kpiSection = document.querySelector('.guarantee-shell');
+    const kpiVals = Array.from(document.querySelectorAll('.guarantee-kpi-val'));
+    if (kpiSection && kpiVals.length && 'IntersectionObserver' in window) {
+      let counted = false;
+      const kpiObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting || counted) return;
+            counted = true;
+            kpiObserver.unobserve(kpiSection);
+
+            kpiVals.forEach(function (el) {
+              const target = parseInt(el.textContent.trim(), 10);
+              if (Number.isNaN(target) || target <= 0) return;
+              const start = performance.now();
+              const duration = 680;
+
+              function step(now) {
+                const progress = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = String(Math.round(target * eased));
+                if (progress < 1) {
+                  window.requestAnimationFrame(step);
+                } else {
+                  el.textContent = String(target);
+                }
+              }
+
+              window.requestAnimationFrame(step);
+            });
+          });
+        },
+        { threshold: 0.25 }
+      );
+      kpiObserver.observe(kpiSection);
+    }
+  }
+
+  /* =========================================================
      BOOT
      ========================================================= */
   initMetaPixel();
   renderRemainingSpots();
   initScrollReveal();
+  initEditorialMotion();
   initScrollButtons();
   initVslPlayer();
   initProofTabs();

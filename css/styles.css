@@ -124,8 +124,10 @@ select {
 /* Scroll reveal (activated by JS IntersectionObserver) */
 .js-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+  transform: translateY(28px);
+  transition:
+    opacity 0.78s var(--ease-out-expo),
+    transform 0.78s var(--ease-out-expo);
 }
 
 .js-ready [data-reveal].is-visible {
@@ -133,14 +135,109 @@ select {
   transform: translateY(0);
 }
 
+/* Editorial rule draw-in */
+.js-ready .eyebrow-rule {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.9s var(--ease-out-expo) 0.15s;
+}
+
+.js-ready [data-reveal].is-visible .eyebrow-rule {
+  transform: scaleX(1);
+}
+
+/* Smooth image settle on scroll reveal */
+.js-ready [data-reveal] .how-img,
+.js-ready [data-reveal] .proof-img,
+.js-ready [data-reveal] .closing-art-img,
+.js-ready [data-reveal] .guarantee-accent-img {
+  transform: scale(1.07);
+  transition: transform 1.05s var(--ease-out-expo);
+}
+
+.js-ready [data-reveal].is-visible .how-img,
+.js-ready [data-reveal].is-visible .proof-img,
+.js-ready [data-reveal].is-visible .closing-art-img,
+.js-ready [data-reveal].is-visible .guarantee-accent-img {
+  transform: scale(1);
+}
+
+/* Subtle scroll-linked parallax */
+[data-parallax] {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+/* Hand-drawn editorial highlight stroke */
+.hand-highlight {
+  position: relative;
+  display: inline-block;
+}
+
+@media (min-width: 480px) {
+  .hand-highlight {
+    white-space: nowrap;
+  }
+}
+
+.hand-stroke {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.14em;
+  width: 104%;
+  height: 0.34em;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hand-stroke path {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  transition: stroke-dashoffset 0.95s var(--ease-out-expo) 0.28s;
+}
+
+.hero-anim .hand-stroke path {
+  animation: drawStroke 0.95s var(--ease-out-expo) 0.52s forwards;
+}
+
+.js-ready [data-reveal].is-visible .hand-stroke path {
+  stroke-dashoffset: 0;
+}
+
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .hero-anim,
-  .js-ready [data-reveal] {
+  .js-ready [data-reveal],
+  .js-ready .eyebrow-rule,
+  .js-ready [data-reveal] .how-img,
+  .js-ready [data-reveal] .proof-img,
+  .js-ready [data-reveal] .closing-art-img,
+  .js-ready [data-reveal] .guarantee-accent-img {
     opacity: 1 !important;
     transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-parallax] {
+    transform: none !important;
+    will-change: auto;
+  }
+  .hand-stroke path {
+    stroke-dashoffset: 0 !important;
     animation: none !important;
     transition: none !important;
   }
@@ -351,7 +448,7 @@ select {
   padding-top: 32px;
   padding-bottom: 36px;
   background-image:
-    linear-gradient(135deg, rgba(242, 239, 232, 0.92) 0%, rgba(242, 239, 232, 0.78) 55%, rgba(242, 239, 232, 0.88) 100%),
+    linear-gradient(135deg, rgba(242, 239, 232, 0.76) 0%, rgba(242, 239, 232, 0.56) 55%, rgba(242, 239, 232, 0.70) 100%),
     url('../assets/hero/dubai-skyline-sunrise.webp');
   background-size: cover;
   background-position: center bottom;
@@ -360,7 +457,7 @@ select {
 @media (max-width: 767px) {
   .section-hero {
     background-image:
-      linear-gradient(180deg, rgba(242, 239, 232, 0.90) 0%, rgba(242, 239, 232, 0.82) 100%),
+      linear-gradient(180deg, rgba(242, 239, 232, 0.74) 0%, rgba(242, 239, 232, 0.62) 100%),
       url('../assets/hero/dubai-skyline-sunrise-mobile.webp');
   }
 }
@@ -674,8 +771,12 @@ select {
 
 .hero-meta-strip {
   margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--sand);
+  padding: 14px 18px;
+  border: 1px solid rgba(41, 35, 31, 0.14);
+  border-radius: var(--radius-md);
+  background-color: rgba(242, 239, 232, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -692,8 +793,9 @@ select {
 .hero-meta-text,
 .hero-meta-cap {
   margin: 0;
-  font-size: 13px;
-  color: var(--taupe);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--espresso);
 }
 
 /* =========================================================
@@ -757,7 +859,7 @@ select {
    ========================================================= */
 .section-how {
   background-image:
-    linear-gradient(180deg, rgba(242, 239, 232, 0.92) 0%, rgba(242, 239, 232, 0.86) 100%),
+    linear-gradient(180deg, rgba(242, 239, 232, 0.76) 0%, rgba(242, 239, 232, 0.66) 100%),
     url('../assets/architecture/minimal-arch-palm-shadows.webp');
   background-size: cover;
   background-position: center;
@@ -792,26 +894,42 @@ select {
 
 .how-card {
   min-width: 0;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.how-card:hover {
+  transform: translateY(-5px);
 }
 
 .how-img-wrap {
+  position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--stone);
   background-color: var(--sand);
   margin-bottom: 14px;
+  transition: box-shadow 0.45s var(--ease-out-expo), border-color 0.35s ease;
+}
+
+.how-card:hover .how-img-wrap {
+  border-color: rgba(41, 35, 31, 0.35);
+  box-shadow: 0 18px 36px rgba(41, 35, 31, 0.1);
 }
 
 .how-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.55s var(--ease-out-expo);
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.how-img-aerial {
+  object-position: center 48%;
 }
 
 .how-card:hover .how-img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .how-card-head {
@@ -857,7 +975,7 @@ select {
 .guarantee-shell {
   background-color: var(--espresso);
   background-image:
-    linear-gradient(110deg, rgba(41, 35, 31, 0.90) 0%, rgba(41, 35, 31, 0.84) 55%, rgba(41, 35, 31, 0.92) 100%),
+    linear-gradient(110deg, rgba(41, 35, 31, 0.74) 0%, rgba(41, 35, 31, 0.64) 55%, rgba(41, 35, 31, 0.76) 100%),
     url('../assets/architecture/dubai-highrise-buildings.webp');
   background-size: cover;
   background-position: center;
@@ -1090,7 +1208,7 @@ select {
    ========================================================= */
 .section-deliverables {
   background-image:
-    linear-gradient(180deg, rgba(242, 239, 232, 0.91) 0%, rgba(242, 239, 232, 0.86) 100%),
+    linear-gradient(180deg, rgba(242, 239, 232, 0.74) 0%, rgba(242, 239, 232, 0.64) 100%),
     url('../assets/architecture/luxury-villa-pool.webp');
   background-size: cover;
   background-position: center;
@@ -1108,6 +1226,45 @@ select {
     gap: 40px;
     align-items: start;
   }
+}
+
+.deliverables-building-card {
+  position: relative;
+  margin: 18px 0 0;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--stone);
+  background-color: var(--espresso);
+  box-shadow: 0 12px 28px rgba(41, 35, 31, 0.1);
+}
+
+.deliverables-building-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.deliverables-building-card:hover .deliverables-building-img {
+  transform: scale(1.05);
+}
+
+.deliverables-building-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(23, 23, 21, 0.76);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--ivory);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .deliverables-grid {
@@ -1284,25 +1441,69 @@ select {
 
 .proof-card {
   margin: 0;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.proof-card:hover {
+  transform: translateY(-4px);
 }
 
 .proof-frame {
+  position: relative;
   border: 1px solid var(--stone);
   border-radius: var(--radius-md);
   overflow: hidden;
   background-color: var(--white);
-  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+  transition:
+    transform 0.45s var(--ease-out-expo),
+    box-shadow 0.45s var(--ease-out-expo),
+    border-color 0.35s ease;
 }
 
 .proof-card:hover .proof-frame {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(41, 35, 31, 0.08);
+  border-color: rgba(41, 35, 31, 0.3);
+  box-shadow: 0 18px 38px rgba(41, 35, 31, 0.1);
 }
 
 .proof-img {
   width: 100%;
   height: auto;
   object-fit: cover;
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.proof-card:hover .proof-img {
+  transform: scale(1.03);
+}
+
+.proof-frame-report {
+  padding: 20px 18px;
+  background-color: var(--ivory);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+}
+
+.proof-frame-report .proof-img {
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(41, 35, 31, 0.08);
+  box-shadow: 0 4px 14px rgba(23, 23, 21, 0.06);
+}
+
+@keyframes proofPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.proof-grid.is-active {
+  animation: proofPanelIn 0.45s var(--ease-out-expo) both;
 }
 
 .proof-label {
@@ -1320,7 +1521,7 @@ select {
 .section-closing {
   border-bottom: 0;
   background-image:
-    linear-gradient(180deg, rgba(242, 239, 232, 0.92) 0%, rgba(242, 239, 232, 0.87) 100%),
+    linear-gradient(180deg, rgba(242, 239, 232, 0.76) 0%, rgba(242, 239, 232, 0.68) 100%),
     url('../assets/architecture/modern-dubai-interior.webp');
   background-size: cover;
   background-position: center;
