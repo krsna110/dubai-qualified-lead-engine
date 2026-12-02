@@ -876,13 +876,19 @@
       return;
     }
 
+    const progressBar = document.getElementById('scroll-progress-bar');
     const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
-    if (parallaxEls.length) {
+    if (progressBar || parallaxEls.length) {
       let ticking = false;
 
-      function updateParallax() {
+      function updateScrollEffects() {
         ticking = false;
         const vh = window.innerHeight || document.documentElement.clientHeight;
+        if (progressBar) {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+          const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+          progressBar.style.setProperty('--scroll-progress', pct.toFixed(4));
+        }
         parallaxEls.forEach(function (el) {
           const rect = el.getBoundingClientRect();
           if (rect.bottom < -60 || rect.top > vh + 60) return;
@@ -896,13 +902,13 @@
       function onScroll() {
         if (!ticking) {
           ticking = true;
-          window.requestAnimationFrame(updateParallax);
+          window.requestAnimationFrame(updateScrollEffects);
         }
       }
 
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll, { passive: true });
-      updateParallax();
+      updateScrollEffects();
     }
 
     const kpiSection = document.querySelector('.guarantee-shell');
