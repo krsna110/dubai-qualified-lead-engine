@@ -512,10 +512,18 @@ select {
 }
 
 .hero-subheadline {
+  display: inline-block;
   margin: 0 0 24px;
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--espresso);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(41, 35, 31, 0.12);
+  background-color: rgba(242, 239, 232, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.48;
+  color: var(--ink);
   max-width: 48ch;
 }
 
@@ -1942,4 +1950,84 @@ select {
   margin: 0 0 12px;
   font-size: 14px;
   color: var(--espresso);
+}
+
+/* =========================================================
+   STICKY BOTTOM CTA & 3-SECOND POPUP FORM
+   ========================================================= */
+.sticky-audit-bar {
+  position: fixed;
+  right: 16px;
+  left: 16px;
+  bottom: 14px;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
+}
+
+@media (min-width: 640px) {
+  .sticky-audit-bar {
+    left: auto;
+    right: 24px;
+    bottom: 22px;
+  }
+}
+
+.sticky-audit-bar.is-hidden-near-form {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.sticky-audit-bar.is-hidden-near-form .sticky-audit-btn {
+  pointer-events: none;
+}
+
+.sticky-audit-btn {
+  pointer-events: auto;
+  width: 100%;
+  box-shadow: 0 14px 32px rgba(23, 23, 21, 0.24);
+}
+
+@media (min-width: 640px) {
+  .sticky-audit-btn {
+    width: auto;
+    padding-inline: 26px;
+  }
+}
+
+.audit-popup-backdrop {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 60;
+}
+
+.audit-popup-modal {
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(23, 23, 21, 0.28);
+}
+
+.audit-popup-head {
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.audit-popup-eyebrow {
+  margin: 0 0 4px;
+}
+
+.audit-popup-title {
+  font-size: clamp(22px, 2.2vw, 26px);
+  line-height: 1.15;
+}
+
+.audit-popup-body .audit-form {
+  gap: 14px;
+}
+
+.audit-popup-body .form-footnote {
+  margin-bottom: 0;
 }

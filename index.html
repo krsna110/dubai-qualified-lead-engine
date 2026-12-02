@@ -719,6 +719,131 @@
     </div>
   </div>
 
+  <!-- Sticky Bottom Audit CTA -->
+  <div id="sticky-audit-bar" class="sticky-audit-bar" role="region" aria-label="Quick audit booking">
+    <button type="button" id="sticky-audit-btn" class="btn-coral sticky-audit-btn">
+      BOOK MY FREE LEAD AUDIT &rarr;
+    </button>
+  </div>
+
+  <!-- 3-Second Popup Lead Audit Modal -->
+  <div id="audit-popup-backdrop" class="legal-backdrop audit-popup-backdrop" role="dialog" aria-modal="true"
+    aria-labelledby="popup-modal-title" hidden>
+    <div class="legal-modal audit-popup-modal">
+      <div class="legal-modal-head audit-popup-head">
+        <div>
+          <p class="eyebrow audit-popup-eyebrow">FREE 20-MIN LEAD AUDIT</p>
+          <h3 id="popup-modal-title" class="legal-modal-title audit-popup-title">
+            Get 10 budget-verified Dubai buyers in 21 days.
+          </h3>
+        </div>
+        <button type="button" id="popup-close-btn" class="legal-close-btn" aria-label="Close popup form">
+          &times;
+        </button>
+      </div>
+
+      <div class="audit-popup-body">
+        <form id="popup-audit-form" class="audit-form" novalidate>
+          <div class="form-field">
+            <label for="popup-audit-name" class="form-label">
+              Name <span aria-hidden="true">*</span>
+            </label>
+            <input id="popup-audit-name" name="name" type="text" autocomplete="name" placeholder="Your full name"
+              class="form-input" required />
+            <p class="form-error" id="popup-err-name" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="popup-audit-whatsapp" class="form-label">
+              WhatsApp number <span aria-hidden="true">*</span>
+            </label>
+            <div class="phone-group" id="popup-phone-group">
+              <select id="popup-audit-country-code" aria-label="Country code" class="phone-code-select">
+                <option value="+971" data-sample="50 123 4567">UAE (+971)</option>
+                <option value="+966" data-sample="50 123 4567">KSA (+966)</option>
+                <option value="+974" data-sample="3312 3456">Qatar (+974)</option>
+                <option value="+973" data-sample="3612 3456">Bahrain (+973)</option>
+                <option value="+965" data-sample="5012 3456">Kuwait (+965)</option>
+                <option value="+968" data-sample="9123 4567">Oman (+968)</option>
+                <option value="+44" data-sample="7700 900123">UK (+44)</option>
+                <option value="+1" data-sample="415 555 0199">US / CA (+1)</option>
+                <option value="+91" data-sample="98201 12345">India (+91)</option>
+              </select>
+              <input id="popup-audit-whatsapp" name="whatsappNumber" type="tel" inputmode="tel"
+                autocomplete="tel-national" placeholder="50 123 4567" class="phone-number-input" required />
+            </div>
+            <p class="form-error" id="popup-err-whatsapp" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label for="popup-audit-brokerage" class="form-label">
+              Brokerage name <span aria-hidden="true">*</span>
+            </label>
+            <input id="popup-audit-brokerage" name="brokerageName" type="text" autocomplete="organization"
+              placeholder="Your brokerage name" class="form-input" required />
+            <p class="form-error" id="popup-err-brokerage" role="alert" hidden></p>
+          </div>
+
+          <fieldset class="form-field">
+            <legend class="form-label">
+              Number of agents <span aria-hidden="true">*</span>
+            </legend>
+            <div class="radio-pill-row">
+              <label class="radio-pill">
+                <input type="radio" name="numberOfAgents" value="5 to 10" />
+                <span>5 to 10</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="numberOfAgents" value="11 to 25" />
+                <span>11 to 25</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="numberOfAgents" value="26+" />
+                <span>26+</span>
+              </label>
+            </div>
+            <p class="form-error" id="popup-err-agents" role="alert" hidden></p>
+          </fieldset>
+
+          <fieldset class="form-field">
+            <legend class="form-label">
+              Main lead source today <span aria-hidden="true">*</span>
+            </legend>
+            <div class="radio-pill-row radio-pill-row-4">
+              <label class="radio-pill">
+                <input type="radio" name="mainLeadSource" value="Portal" />
+                <span>Portal</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="mainLeadSource" value="Agency" />
+                <span>Agency</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="mainLeadSource" value="Own ads" />
+                <span>Own ads</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="mainLeadSource" value="Referrals" />
+                <span>Referrals</span>
+              </label>
+            </div>
+            <p class="form-error" id="popup-err-source" role="alert" hidden></p>
+          </fieldset>
+
+          <p class="form-error form-submit-error" id="popup-err-submit" role="alert" hidden></p>
+
+          <button type="submit" id="popup-submit-btn" class="btn-coral btn-full">
+            BOOK MY FREE LEAD AUDIT &rarr;
+          </button>
+
+          <p class="form-footnote">Only 5 brokerages onboarded per month.</p>
+        </form>
+
+        <div id="popup-thankyou-card" class="thankyou-card" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </div>
+
   <script src="js/app.js" defer></script>
 </body>
 

@@ -476,24 +476,24 @@
   /* =========================================================
      5-FIELD LEAD AUDIT FORM + DUPLICATE PROTECTION
      ========================================================= */
-  function initLeadForm() {
-    const form = document.getElementById('audit-form');
-    const thankYouCard = document.getElementById('thankyou-card');
+  function bindAuditForm(prefix, onSuccess) {
+    const form = document.getElementById(prefix + 'audit-form');
+    const thankYouCard = document.getElementById(prefix + 'thankyou-card');
     if (!form || !thankYouCard) return;
 
-    const nameInput = document.getElementById('audit-name');
-    const codeSelect = document.getElementById('audit-country-code');
-    const phoneInput = document.getElementById('audit-whatsapp');
-    const phoneGroup = document.getElementById('phone-group');
-    const brokerageInput = document.getElementById('audit-brokerage');
-    const submitBtn = document.getElementById('submit-btn');
+    const nameInput = document.getElementById(prefix + 'audit-name');
+    const codeSelect = document.getElementById(prefix + 'audit-country-code');
+    const phoneInput = document.getElementById(prefix + 'audit-whatsapp');
+    const phoneGroup = document.getElementById(prefix + 'phone-group');
+    const brokerageInput = document.getElementById(prefix + 'audit-brokerage');
+    const submitBtn = document.getElementById(prefix + 'submit-btn');
 
-    const errName = document.getElementById('err-name');
-    const errWhatsapp = document.getElementById('err-whatsapp');
-    const errBrokerage = document.getElementById('err-brokerage');
-    const errAgents = document.getElementById('err-agents');
-    const errSource = document.getElementById('err-source');
-    const errSubmit = document.getElementById('err-submit');
+    const errName = document.getElementById(prefix + 'err-name');
+    const errWhatsapp = document.getElementById(prefix + 'err-whatsapp');
+    const errBrokerage = document.getElementById(prefix + 'err-brokerage');
+    const errAgents = document.getElementById(prefix + 'err-agents');
+    const errSource = document.getElementById(prefix + 'err-source');
+    const errSubmit = document.getElementById(prefix + 'err-submit');
 
     // Sync radio pill visual state
     form.querySelectorAll('.radio-pill input[type="radio"]').forEach(function (radio) {
@@ -718,6 +718,7 @@
           eventId
         );
         showThankYou(name, brokerageName, fullPhone, submissionId);
+        if (typeof onSuccess === 'function') onSuccess();
       } catch {
         setError(errSubmit, 'Network error while submitting. Please check your connection and try again.');
       } finally {
@@ -726,6 +727,98 @@
         submitBtn.innerHTML = 'BOOK MY FREE LEAD AUDIT &rarr;';
       }
     });
+  }
+
+  function initLeadForm() {
+    bindAuditForm('');
+  }
+
+  /* =========================================================
+     STICKY BOTTOM CTA & 3-SECOND POPUP FORM
+     ========================================================= */
+  function initStickyAndPopup() {
+    const stickyBar = document.getElementById('sticky-audit-bar');
+    const stickyBtn = document.getElementById('sticky-audit-btn');
+    const closingFormSection = document.getElementById('lead-audit-form');
+    const popupBackdrop = document.getElementById('audit-popup-backdrop');
+    const popupCloseBtn = document.getElementById('popup-close-btn');
+
+    const POPUP_DISMISSED_KEY = 'dle_popup_dismissed_v1';
+    let popupOpened = false;
+
+    function markDismissed() {
+      try {
+        window.sessionStorage.setItem(POPUP_DISMISSED_KEY, '1');
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    function wasDismissed() {
+      try {
+        return window.sessionStorage.getItem(POPUP_DISMISSED_KEY) === '1';
+      } catch {
+        return false;
+      }
+    }
+
+    function openPopup(source) {
+      if (!popupBackdrop) return;
+      popupOpened = true;
+      popupBackdrop.hidden = false;
+      trackEvent('popup_form_open', { source: source || 'timer' });
+      const firstInput = document.getElementById('popup-audit-name');
+      if (firstInput) window.setTimeout(function () { firstInput.focus(); }, 60);
+    }
+
+    function closePopup() {
+      if (!popupBackdrop || popupBackdrop.hidden) return;
+      popupBackdrop.hidden = true;
+      markDismissed();
+    }
+
+    bindAuditForm('popup-', markDismissed);
+
+    if (popupCloseBtn) {
+      popupCloseBtn.addEventListener('click', closePopup);
+    }
+    if (popupBackdrop) {
+      popupBackdrop.addEventListener('click', function (e) {
+        if (e.target === popupBackdrop) closePopup();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popupBackdrop && !popupBackdrop.hidden) {
+        closePopup();
+      }
+    });
+
+    if (stickyBtn) {
+      stickyBtn.addEventListener('click', function () {
+        trackEvent('sticky_cta_click');
+        openPopup('sticky_button');
+      });
+    }
+
+    if (stickyBar && closingFormSection && 'IntersectionObserver' in window) {
+      const formObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            stickyBar.classList.toggle('is-hidden-near-form', entry.isIntersecting);
+          });
+        },
+        { threshold: 0.1 }
+      );
+      formObserver.observe(closingFormSection);
+    }
+
+    if (popupBackdrop && !wasDismissed()) {
+      window.setTimeout(function () {
+        if (!popupOpened && !wasDismissed()) {
+          openPopup('3s_timer');
+        }
+      }, 3000);
+    }
   }
 
   /* =========================================================
@@ -862,5 +955,6 @@
   initProofTabs();
   initFaqAccordions();
   initLeadForm();
+  initStickyAndPopup();
   initLegalModal();
 })();
