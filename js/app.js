@@ -739,6 +739,7 @@
   function initStickyAndPopup() {
     const stickyBar = document.getElementById('sticky-audit-bar');
     const stickyBtn = document.getElementById('sticky-audit-btn');
+    const stickyTimer = document.getElementById('sticky-timer');
     const closingFormSection = document.getElementById('lead-audit-form');
     const popupBackdrop = document.getElementById('audit-popup-backdrop');
     const popupCloseBtn = document.getElementById('popup-close-btn');
@@ -818,6 +819,42 @@
           openPopup('3s_timer');
         }
       }, 3000);
+    }
+
+    if (stickyTimer) {
+      const TIMER_KEY = 'dle_priority_hold_end_v1';
+      const DURATION_MS = 15 * 60 * 1000;
+      let endTime = 0;
+
+      try {
+        const saved = parseInt(window.sessionStorage.getItem(TIMER_KEY) || '0', 10);
+        if (saved && saved > Date.now()) {
+          endTime = saved;
+        } else {
+          endTime = Date.now() + DURATION_MS;
+          window.sessionStorage.setItem(TIMER_KEY, String(endTime));
+        }
+      } catch {
+        endTime = Date.now() + DURATION_MS;
+      }
+
+      function renderTimer() {
+        const remaining = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
+        const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const secs = String(remaining % 60).padStart(2, '0');
+        stickyTimer.textContent = mins + ':' + secs;
+        if (remaining <= 0) {
+          endTime = Date.now() + DURATION_MS;
+          try {
+            window.sessionStorage.setItem(TIMER_KEY, String(endTime));
+          } catch {
+            // Ignore storage errors
+          }
+        }
+      }
+
+      renderTimer();
+      window.setInterval(renderTimer, 1000);
     }
   }
 

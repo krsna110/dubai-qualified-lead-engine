@@ -2054,9 +2054,9 @@ select {
    ========================================================= */
 .sticky-audit-bar {
   position: fixed;
-  right: 16px;
-  left: 16px;
-  bottom: max(14px, env(safe-area-inset-bottom));
+  right: 12px;
+  left: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
   z-index: 40;
   display: flex;
   justify-content: center;
@@ -2064,12 +2064,53 @@ select {
   transition: opacity 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
 }
 
+.sticky-audit-inner {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 680px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background-color: rgba(242, 239, 232, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 16px 40px rgba(23, 23, 21, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
 @media (min-width: 640px) {
-  .sticky-audit-bar {
-    left: auto;
-    right: 24px;
-    bottom: 22px;
+  .sticky-audit-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 14px 10px 18px;
   }
+}
+
+.sticky-scarcity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.sticky-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--coral);
+  box-shadow: 0 0 0 0 rgba(232, 91, 70, 0.55);
+  animation: stickyPulse 2s infinite;
+}
+
+@keyframes stickyPulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 91, 70, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(232, 91, 70, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 91, 70, 0); }
 }
 
 .sticky-audit-bar.is-hidden-near-form {
@@ -2077,20 +2118,21 @@ select {
   transform: translateY(18px);
 }
 
+.sticky-audit-bar.is-hidden-near-form .sticky-audit-inner,
 .sticky-audit-bar.is-hidden-near-form .sticky-audit-btn {
   pointer-events: none;
 }
 
 .sticky-audit-btn {
-  pointer-events: auto;
   width: 100%;
-  box-shadow: 0 14px 32px rgba(23, 23, 21, 0.24);
+  min-height: 44px;
+  padding: 10px 20px;
 }
 
 @media (min-width: 640px) {
   .sticky-audit-btn {
     width: auto;
-    padding-inline: 26px;
+    padding-inline: 24px;
   }
 }
 
@@ -2127,4 +2169,467 @@ select {
 
 .audit-popup-body .form-footnote {
   margin-bottom: 0;
+}
+
+/* =========================================================
+   BEFORE VS AFTER & BROKERAGE FIT CARDS (WARM IVORY THEME)
+   ========================================================= */
+.problem-head,
+.fit-head {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.comparison-grid,
+.fit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .comparison-grid,
+  .fit-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+.compare-card,
+.fit-card {
+  padding: 26px 24px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 28px rgba(41, 35, 31, 0.06);
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+}
+
+.compare-card:hover,
+.fit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(41, 35, 31, 0.1);
+}
+
+.compare-after,
+.fit-yes {
+  background-color: rgba(242, 239, 232, 0.82);
+  border: 1px solid rgba(232, 91, 70, 0.35);
+}
+
+.compare-head {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(200, 190, 176, 0.65);
+}
+
+.compare-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.compare-pill-before {
+  background-color: rgba(41, 35, 31, 0.08);
+  color: var(--taupe);
+}
+
+.compare-pill-after {
+  background-color: rgba(232, 91, 70, 0.14);
+  color: var(--coral);
+}
+
+.compare-title,
+.fit-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.fit-card-title {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(200, 190, 176, 0.65);
+}
+
+.compare-list,
+.fit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.compare-list li,
+.fit-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--espresso);
+}
+
+.compare-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--taupe);
+  font-weight: 700;
+}
+
+.compare-after .compare-list li::before,
+.fit-yes .fit-list li::before {
+  content: '✓';
+  color: var(--coral);
+}
+
+.fit-no .fit-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--taupe);
+}
+
+.compare-list strong {
+  color: var(--ink);
+}
+
+/* =========================================================
+   SCALE-STYLE CONVERSION ELEMENTS (WARM IVORY PALETTE)
+   ========================================================= */
+.hero-objection-pills {
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-objection-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(242, 239, 232, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(41, 35, 31, 0.14);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.pill-check {
+  color: var(--coral);
+  font-weight: 700;
+}
+
+.section-cta-center {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+}
+
+/* 6-Step Horizontal 21-Day Timeline */
+.timeline-card {
+  margin-top: 30px;
+  padding: 24px 20px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 30px rgba(41, 35, 31, 0.06);
+}
+
+.timeline-eyebrow {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--taupe);
+}
+
+.timeline-track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 12px;
+  position: relative;
+}
+
+@media (min-width: 820px) {
+  .timeline-track {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  .timeline-track::before {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--stone) 0%, var(--coral) 100%);
+    z-index: 0;
+  }
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.timeline-node {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--espresso);
+  color: var(--ivory);
+  border: 3px solid var(--ivory);
+  box-shadow: 0 6px 16px rgba(41, 35, 31, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.timeline-step:last-child .timeline-node {
+  background-color: var(--coral);
+}
+
+.timeline-label {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  max-width: 14ch;
+}
+
+/* Velvet-Rope Disqualification Gate */
+.disqualify-wrap {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .disqualify-wrap {
+    grid-template-columns: 130px 1fr;
+    gap: 28px;
+  }
+}
+
+.disqualify-badge-col {
+  display: flex;
+  justify-content: center;
+}
+
+.disqualify-circle {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background-color: var(--coral);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  box-shadow: 0 12px 28px rgba(232, 91, 70, 0.28);
+}
+
+.disqualify-rail {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  border-left: 2px solid rgba(232, 91, 70, 0.3);
+}
+
+.disqualify-item {
+  position: relative;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.disqualify-dot {
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--coral);
+  border: 2px solid var(--ivory);
+}
+
+.disqualify-item p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--espresso);
+}
+
+/* 20-Minute Audit Agenda Vertical Timeline */
+.agenda-head {
+  max-width: 680px;
+  margin-bottom: 28px;
+}
+
+.agenda-head .section-lead {
+  margin: 8px 0 0;
+  font-size: 16px;
+  color: var(--taupe);
+}
+
+.agenda-timeline {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding-left: 28px;
+}
+
+.agenda-timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--coral) 0%, var(--stone) 100%);
+}
+
+.agenda-card {
+  position: relative;
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 8px 24px rgba(41, 35, 31, 0.05);
+}
+
+.agenda-rail-dot {
+  position: absolute;
+  left: -28px;
+  top: 20px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--ivory);
+  border: 2px solid var(--coral);
+  color: var(--espresso);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.agenda-card-body h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.agenda-card-body p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--espresso);
+}
+
+/* =========================================================
+   URGENCY ELEMENTS (COHORT, EXCLUSIVITY & LIVE TIMER)
+   ========================================================= */
+.hero-urgency-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(41, 35, 31, 0.9);
+  color: var(--ivory);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(23, 23, 21, 0.14);
+}
+
+.form-urgency-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(232, 91, 70, 0.1);
+  border: 1px solid rgba(232, 91, 70, 0.32);
+}
+
+.form-urgency-banner .sticky-pulse-dot {
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.form-urgency-banner p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--espresso);
+}
+
+.form-urgency-banner strong {
+  color: var(--ink);
+}
+
+.sticky-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(232, 91, 70, 0.14);
+  border: 1px solid rgba(232, 91, 70, 0.32);
+  color: var(--coral);
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  font-weight: 700;
 }
