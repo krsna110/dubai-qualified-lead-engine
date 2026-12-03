@@ -19,45 +19,32 @@
 <body>
   <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
   <div class="page-shell">
-    <!-- 1. LOGO / MASTHEAD -->
-    <header class="masthead hero-anim hero-anim-1">
-      <div class="container masthead-inner">
-        <span class="masthead-brand">
-          DUBAI<br />LEAD ENGINE
-        </span>
-        <span class="masthead-rule" aria-hidden="true"></span>
-        <span class="masthead-tag">21-DAY PAY-ON-PROOF PILOT &bull; DUBAI BROKERAGES (5+ AGENTS)</span>
-      </div>
-    </header>
-
     <main>
-      <!-- 2. HEADLINE + 3. SUBHEADLINE + 4. VSL + 5. CTA -->
+      <!-- 1. LOGO + 2. HEADLINE + 4. VSL + 5. CTA -->
       <section class="section section-hero" aria-labelledby="hero-heading">
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy-col">
-              <p class="hero-eyebrow hero-anim hero-anim-1">FOR DUBAI BROKERAGES WITH 5+ AGENTS</p>
+              <!-- Centered Brand Logo + DUBAI ◆ UAE Divider -->
+              <div class="hero-brand-lockup hero-anim hero-anim-1">
+                <img src="assets/logo.webp" alt="The Ads Lancer — Not Just Traffic, Real Conversions"
+                  width="206" height="120" class="hero-brand-logo" />
+                <div class="hero-brand-location" aria-hidden="true">
+                  <span class="loc-line loc-line-left"></span>
+                  <span class="loc-text">DUBAI <span class="loc-diamond">&#9670;</span> UAE</span>
+                  <span class="loc-line loc-line-right"></span>
+                </div>
+              </div>
+
+              <p class="hero-eyebrow-pill hero-anim hero-anim-1">
+                <span class="uae-flag" aria-hidden="true">🇦🇪</span>
+                <span>FOR DUBAI BROKERAGES WITH 5+ AGENTS</span>
+              </p>
 
               <h1 id="hero-heading" class="hero-headline hero-anim hero-anim-2">
                 <span class="hand-highlight">10 budget-verified<svg class="hand-stroke" viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13 C58 5, 148 4, 217 11" /></svg></span> Dubai buyers in 21 days.
                 <em class="hero-headline-italic">Or we work for free until you get them.</em>
               </h1>
-
-              <p class="hero-subheadline hero-anim hero-anim-3">
-                Watch this 5-minute video to see how your agents stop calling time-wasters.
-              </p>
-
-              <div class="hero-cta-area hero-anim hero-anim-4">
-                <a href="#calendly-booking" class="btn-coral hero-main-cta" data-calendly-cta="hero_cta">
-                  Book My Free Lead Audit &rarr;
-                </a>
-              </div>
-
-              <div class="hero-meta-strip hero-anim hero-anim-4">
-                <p class="hero-meta-text">
-                  20 minutes. We review your last 30 leads and tell you how many would have qualified.
-                </p>
-              </div>
             </div>
 
             <div class="hero-vsl-col hero-anim hero-anim-3">
@@ -86,7 +73,55 @@
 
                 <div id="vsl-active-mount" class="vsl-active-mount" hidden></div>
               </div>
+
+              <div class="hero-cta-area hero-cta-below-vsl hero-anim hero-anim-4">
+                <a href="#calendly-booking" class="btn-coral hero-main-cta" data-calendly-cta="hero_cta">
+                  Book My Free Lead Audit &rarr;
+                </a>
+              </div>
+
+              <div class="hero-meta-strip hero-anim hero-anim-4">
+                <p class="hero-meta-text">
+                  20 minutes. We review your last 30 leads and tell you how many would have qualified.
+                </p>
+              </div>
+
+              <!-- 3-Stat Frosted Pill Bar -->
+              <div class="hero-stats-bar hero-anim hero-anim-4" aria-label="Core offer highlights">
+                <div class="hero-stat-item">
+                  <span class="hero-stat-val">10+</span>
+                  <span class="hero-stat-label">verified buyers in 21 days</span>
+                </div>
+                <div class="hero-stat-item">
+                  <span class="hero-stat-val">60s</span>
+                  <span class="hero-stat-label">24/7 WhatsApp AI reply</span>
+                </div>
+                <div class="hero-stat-item">
+                  <span class="hero-stat-val">AED 0</span>
+                  <span class="hero-stat-label">retainer before proof</span>
+                </div>
+              </div>
             </div>
+          </div>
+        </div>
+
+        <!-- Dubai Communities Ticker Strip -->
+        <div class="dubai-areas-marquee" aria-label="Target Dubai property communities">
+          <div class="dubai-areas-track">
+            <span>BUSINESS BAY</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>DUBAI HILLS</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>JVC</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>EMAAR BEACHFRONT</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>PALM JUMEIRAH</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>DOWNTOWN DUBAI</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>DUBAI MARINA</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>BUSINESS BAY</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>DUBAI HILLS</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>JVC</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>EMAAR BEACHFRONT</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>PALM JUMEIRAH</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>DOWNTOWN DUBAI</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
+            <span>DUBAI MARINA</span><span class="area-diamond" aria-hidden="true">&#10022;</span>
           </div>
         </div>
       </section>
@@ -249,6 +284,110 @@
             </div>
           </div>
 
+          <!-- 6-Stage Funnel Blueprint Card -->
+          <div class="funnel-blueprint-card" data-reveal>
+            <div class="blueprint-top">
+              <div class="blueprint-title-col">
+                <h3 class="blueprint-title">
+                  THE <span class="blueprint-highlight">DUBAI LEAD ENGINE</span> FUNNEL
+                </h3>
+                <p class="blueprint-sub">
+                  From Meta ad to WhatsApp AI to qualified buyer call. Built for Dubai brokerages.
+                </p>
+              </div>
+              <ul class="blueprint-checks">
+                <li><span aria-hidden="true">&#10003;</span> Done-for-you ads, funnel &amp; CRM</li>
+                <li><span aria-hidden="true">&#10003;</span> 60-second WhatsApp AI screening</li>
+                <li><span aria-hidden="true">&#10003;</span> Live dashboard &amp; cost-per-QL</li>
+              </ul>
+            </div>
+
+            <div class="blueprint-grid" data-stagger-group>
+              <div class="blueprint-step" data-reveal>
+                <span class="blueprint-num">01</span>
+                <h4 class="blueprint-step-title">GRAB ATTENTION</h4>
+                <div class="blueprint-banner">TARGETED META ADS</div>
+                <ul class="blueprint-bullets">
+                  <li>Dubai buyer personas &amp; creatives</li>
+                  <li>Off-plan &amp; ready property hooks</li>
+                  <li>Built for serious enquiries</li>
+                </ul>
+              </div>
+
+              <div class="blueprint-step" data-reveal>
+                <span class="blueprint-num">02</span>
+                <h4 class="blueprint-step-title">CAPTURE THE LEAD</h4>
+                <div class="blueprint-banner">LANDING PAGE &amp; FORM</div>
+                <ul class="blueprint-bullets">
+                  <li>Dedicated qualifying form</li>
+                  <li>Exclusive to your brokerage</li>
+                  <li>Full tracking &amp; attribution</li>
+                </ul>
+              </div>
+
+              <div class="blueprint-step" data-reveal>
+                <span class="blueprint-num">03</span>
+                <h4 class="blueprint-step-title">INSTANT REPLY</h4>
+                <div class="blueprint-banner">WHATSAPP AI IN 60 SEC</div>
+                <ul class="blueprint-bullets">
+                  <li>24/7 automated WhatsApp response</li>
+                  <li>Zero missed or delayed callbacks</li>
+                  <li>Natural buyer conversation</li>
+                </ul>
+              </div>
+
+              <div class="blueprint-step" data-reveal>
+                <span class="blueprint-num">04</span>
+                <h4 class="blueprint-step-title">VERIFY &amp; FILTER</h4>
+                <div class="blueprint-banner">BUDGET, TIMELINE &amp; INTENT</div>
+                <ul class="blueprint-bullets">
+                  <li>Confirmed AED budget check</li>
+                  <li>Stated buying timeline</li>
+                  <li>Filters out time-wasters</li>
+                </ul>
+              </div>
+
+              <div class="blueprint-step" data-reveal>
+                <span class="blueprint-num">05</span>
+                <h4 class="blueprint-step-title">ROUTE HOT BUYERS</h4>
+                <div class="blueprint-banner">ONLY QUALIFIED CALLS</div>
+                <ul class="blueprint-bullets">
+                  <li>Synced cleanly to your CRM</li>
+                  <li>Agents receive full buyer summary</li>
+                  <li>You only take the hot calls</li>
+                </ul>
+              </div>
+
+              <div class="blueprint-step" data-reveal>
+                <span class="blueprint-num">06</span>
+                <h4 class="blueprint-step-title">TRACK EVERYTHING</h4>
+                <div class="blueprint-banner">LIVE REPORTING DASHBOARD</div>
+                <ul class="blueprint-bullets">
+                  <li>Leads &amp; qualified leads live</li>
+                  <li>Cost per qualified lead visibility</li>
+                  <li>10 verified buyers in 21 days</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="blueprint-journey" aria-hidden="true">
+              <div class="journey-labels">
+                <span>SCROLLING</span>
+                <span>ENQUIRING</span>
+                <span>WHATSAPP AI</span>
+                <span>QUALIFIED</span>
+                <span>HOT CALL</span>
+              </div>
+              <div class="journey-bar">
+                <span class="journey-arrow">&#9654;</span>
+              </div>
+              <div class="journey-quotes">
+                <span>&#129300; &ldquo;Just browsing portals...&rdquo;</span>
+                <span>&#129321; &ldquo;Budget verified — ready to speak.&rdquo;</span>
+              </div>
+            </div>
+          </div>
+
           <div class="section-cta-center section-cta-stack" id="calendly-booking" data-reveal>
             <a href="#calendly-booking" class="btn-coral btn-pill" data-calendly-cta="bottom_cta">
               Book My Free Lead Audit &rarr;
@@ -261,17 +400,21 @@
       </section>
     </main>
 
-    <!-- 8. FOOTER (SMALL) -->
+    <!-- 8. FOOTER (SLIM DARK EDITORIAL) -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-brand-row">
-          <span class="footer-brand">DUBAI QUALIFIED LEAD ENGINE</span>
-          <span class="footer-rule" aria-hidden="true"></span>
+          <div class="footer-logo-group">
+            <img src="assets/logo.webp" alt="The Ads Lancer" width="206" height="120" class="footer-logo-img" />
+            <span class="footer-brand">DUBAI QUALIFIED LEAD ENGINE</span>
+          </div>
           <div class="footer-links">
-            <span>Contact: hello@dubaileadengine.ae</span>
+            <a href="mailto:hello@dubaileadengine.ae" class="footer-email-link">hello@dubaileadengine.ae</a>
+            <span class="footer-dot" aria-hidden="true">&bull;</span>
             <button type="button" class="footer-modal-btn" data-legal="privacy">
               Privacy Policy
             </button>
+            <span class="footer-dot" aria-hidden="true">&bull;</span>
             <button type="button" class="footer-modal-btn" data-legal="terms">
               Terms
             </button>

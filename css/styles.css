@@ -2946,7 +2946,7 @@ select {
 .masthead-tag { max-width: 20ch; }
 .section-hero {
   background-color: #252824;
-  background-image: linear-gradient(95deg, #1e241ff7, #252723cb 58%, #24242088), url('../assets/hero/dubai-skyline-sunrise.webp');
+  background-image: linear-gradient(180deg, rgba(30, 36, 31, 0.62) 0%, rgba(37, 39, 35, 0.42) 55%, rgba(36, 36, 32, 0.34) 100%), url('../assets/hero/dubai-skyline-sunrise.webp');
   padding-block: clamp(30px, 4vw, 60px) 24px;
 }
 .hero-headline, .hero-subheadline { color: #fffaf2; }
@@ -3042,7 +3042,7 @@ select {
 
 @media (max-width: 767px) {
   .section-hero {
-    background-image: linear-gradient(180deg, #202622ef, #222721dc 55%, #232622ac), url('../assets/hero/dubai-skyline-sunrise-mobile.webp');
+    background-image: linear-gradient(180deg, rgba(32, 38, 34, 0.62) 0%, rgba(34, 39, 33, 0.44) 55%, rgba(35, 38, 34, 0.34) 100%), url('../assets/hero/dubai-skyline-sunrise-mobile.webp');
   }
   .hero-grid { gap: 20px; }
   .hero-headline { font-size: clamp(2.15rem, 9.6vw, 3.7rem); }
@@ -3060,4 +3060,840 @@ select {
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+
+/* =========================================================
+   CENTERED HEADINGS + THIN HEADER & FOOTER + LOGO SLOT
+   ========================================================= */
+.masthead {
+  padding-block: 8px;
+}
+
+.masthead-logo-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.masthead-logo-img {
+  height: 36px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.masthead-logo-slot {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  background-color: rgba(41, 35, 31, 0.08);
+  border: 1px solid rgba(41, 35, 31, 0.14);
+  color: var(--espresso);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.masthead-logo-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.masthead-brand {
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.masthead-tag {
+  max-width: none;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .masthead-tag {
+    display: none;
+  }
+  .masthead-rule {
+    display: none;
+  }
+  .masthead-inner {
+    justify-content: center;
+  }
+}
+
+/* Center all headings across Hero, Proof, and How It Works */
+/* Centered Hero Brand Lockup (Logo + DUBAI ◆ UAE) & UAE Pill */
+.hero-brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.hero-brand-logo {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+}
+
+.hero-brand-location {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(290px, 80vw);
+}
+
+.loc-line {
+  flex: 1;
+  height: 1px;
+  opacity: 0.6;
+}
+
+.loc-line-left {
+  background: linear-gradient(90deg, transparent 0%, #eadbc8 100%);
+}
+
+.loc-line-right {
+  background: linear-gradient(90deg, #eadbc8 0%, transparent 100%);
+}
+
+.loc-text {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #eadbc8;
+  white-space: nowrap;
+}
+
+.loc-diamond {
+  color: var(--coral);
+  margin-inline: 4px;
+}
+
+.hero-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background-color: rgba(242, 239, 232, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.uae-flag {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.hero-grid {
+  grid-template-columns: 1fr;
+  max-width: 880px;
+  margin-inline: auto;
+  gap: 24px;
+}
+
+.hero-copy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-cta-below-vsl {
+  margin-top: 22px;
+}
+
+.hero-subheadline {
+  margin-inline: auto;
+}
+
+.hero-cta-area {
+  align-items: center;
+  width: 100%;
+}
+
+.hero-meta-strip {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.proof-layout,
+.how-layout {
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.proof-intro,
+.how-intro {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow-row {
+  justify-content: center;
+}
+
+.eyebrow-rule {
+  display: none;
+}
+
+.proof-caption {
+  margin-inline: auto;
+}
+
+.proof-tabs {
+  justify-content: center;
+}
+
+/* Thin Footer */
+.site-footer {
+  padding-block: 14px 16px;
+}
+
+.footer-brand-row {
+  margin-bottom: 8px;
+  gap: 10px;
+}
+
+.footer-disclaimer {
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   HERO 3-STAT FROSTED BAR & DUBAI COMMUNITIES MARQUEE
+   ========================================================= */
+.section-hero {
+  padding-bottom: 0;
+}
+
+.hero-stats-bar {
+  margin-top: 22px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: 16px;
+  background-color: rgba(242, 239, 232, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.hero-stat-item {
+  padding: 13px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  border-right: 1px solid rgba(41, 35, 31, 0.12);
+}
+
+.hero-stat-item:last-child {
+  border-right: 0;
+}
+
+@media (min-width: 640px) {
+  .hero-stat-item {
+    padding: 18px 16px;
+    gap: 4px;
+  }
+}
+
+.hero-stat-val {
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 4.8vw, 38px);
+  line-height: 1.05;
+  color: var(--espresso);
+}
+
+.hero-stat-label {
+  font-size: clamp(10px, 2.5vw, 12.5px);
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--taupe);
+}
+
+.dubai-areas-marquee {
+  margin-top: 34px;
+  padding-block: 12px;
+  background-color: rgba(242, 239, 232, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid var(--stone);
+  overflow: hidden;
+}
+
+.dubai-areas-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--espresso);
+  animation: areasScroll 28s linear infinite;
+}
+
+.area-diamond {
+  color: var(--coral);
+  font-size: 10px;
+}
+
+@keyframes areasScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dubai-areas-track {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   6-STAGE FUNNEL BLUEPRINT CARD
+   ========================================================= */
+.funnel-blueprint-card {
+  margin-top: 38px;
+  padding: 28px 20px;
+  border-radius: var(--radius-lg);
+  background-color: rgba(250, 247, 240, 0.94);
+  background-image:
+    linear-gradient(180deg, rgba(250, 247, 240, 0.9) 0%, rgba(242, 239, 232, 0.92) 100%),
+    url('../assets/hero/dubai-skyline-sunrise.webp');
+  background-size: cover;
+  background-position: center bottom;
+  border: 1px solid var(--stone);
+  box-shadow: 0 20px 48px rgba(41, 35, 31, 0.1);
+}
+
+@media (min-width: 768px) {
+  .funnel-blueprint-card {
+    padding: 36px 34px;
+  }
+}
+
+.blueprint-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 22px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgba(41, 35, 31, 0.12);
+}
+
+@media (min-width: 820px) {
+  .blueprint-top {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.blueprint-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 1.8vw + 16px, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.blueprint-highlight {
+  background-color: rgba(232, 91, 70, 0.16);
+  color: var(--espresso);
+  padding: 0 8px;
+  border-radius: 4px;
+}
+
+.blueprint-sub {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--taupe);
+}
+
+.blueprint-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--espresso);
+}
+
+.blueprint-checks span {
+  color: var(--coral);
+  margin-right: 4px;
+}
+
+.blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 10px;
+}
+
+@media (min-width: 720px) {
+  .blueprint-grid {
+    gap: 28px 32px;
+  }
+}
+
+.blueprint-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.blueprint-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--espresso);
+  color: var(--ivory);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.blueprint-step-title {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.blueprint-banner {
+  width: 100%;
+  padding: 6px 8px;
+  margin-bottom: 9px;
+  background-color: rgba(232, 91, 70, 0.14);
+  border: 1.5px solid var(--espresso);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  transform: rotate(-0.6deg);
+}
+
+.blueprint-bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--espresso);
+}
+
+@media (min-width: 720px) {
+  .blueprint-num {
+    width: 38px;
+    height: 38px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .blueprint-step-title {
+    margin-bottom: 10px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+  .blueprint-banner {
+    padding: 8px 14px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .blueprint-bullets {
+    gap: 4px;
+    font-size: 13px;
+  }
+}
+
+.blueprint-bullets li::before {
+  content: '• ';
+  color: var(--coral);
+  font-weight: 700;
+}
+
+.blueprint-journey {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(41, 35, 31, 0.12);
+}
+
+.journey-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.journey-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(41, 35, 31, 0.14) 0%, rgba(232, 91, 70, 0.55) 100%);
+}
+
+.journey-arrow {
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--espresso);
+  line-height: 1;
+}
+
+.journey-quotes {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--espresso);
+}
+
+/* =========================================================
+   ORIGINAL EDITORIAL MOTION SUITE (SHIMMER, VIEWFINDER, GLOW)
+   ========================================================= */
+@keyframes coralShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes journeySweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* 1. Continuous subtle shimmer + snappy 150ms hover lift on Coral CTAs */
+.btn-coral {
+  background-image: linear-gradient(110deg, #b7432e 0%, #df6b52 46%, #b7432e 100%);
+  background-size: 200% 100%;
+  animation: coralShimmer 5.5s linear infinite;
+  transition:
+    transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s ease;
+}
+
+.btn-coral:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 36px -8px rgba(232, 91, 70, 0.62);
+}
+
+/* 2. Hero VSL Viewfinder Corner Brackets & Ambient Warm Halo */
+.hero-vsl-col {
+  position: relative;
+}
+
+.hero-vsl-col .vsl-frame {
+  position: relative;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.34),
+    0 0 0 1px rgba(242, 239, 232, 0.25);
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s ease;
+}
+
+.hero-vsl-col .vsl-frame::before,
+.hero-vsl-col .vsl-frame::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 0.35s var(--ease-out-expo), opacity 0.35s ease;
+}
+
+.hero-vsl-col .vsl-frame::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid rgba(242, 239, 232, 0.72);
+  border-left: 2px solid rgba(242, 239, 232, 0.72);
+}
+
+.hero-vsl-col .vsl-frame::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid rgba(242, 239, 232, 0.72);
+  border-right: 2px solid rgba(242, 239, 232, 0.72);
+}
+
+.hero-vsl-col .vsl-frame:hover::before {
+  transform: translate(-3px, -3px);
+}
+
+.hero-vsl-col .vsl-frame:hover::after {
+  transform: translate(3px, 3px);
+}
+
+/* 3. Desktop Parallax Depth on Hero Skyline */
+@media (min-width: 1024px) {
+  .section-hero {
+    background-attachment: fixed;
+  }
+}
+
+/* 4. Proof Card & Blueprint Step Tactile Hover Illumination */
+.proof-card .proof-frame {
+  transition:
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s ease,
+    border-color 0.25s ease;
+}
+
+.proof-card:hover .proof-frame {
+  border-color: var(--coral);
+  box-shadow: 0 18px 40px -10px rgba(232, 91, 70, 0.22);
+}
+
+.blueprint-step .blueprint-num,
+.blueprint-step .blueprint-banner {
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.blueprint-step:hover .blueprint-num {
+  background-color: var(--coral);
+  transform: scale(1.1);
+}
+
+.blueprint-step:hover .blueprint-banner {
+  transform: rotate(0deg) scale(1.03);
+  background-color: rgba(232, 91, 70, 0.22);
+  box-shadow: 0 8px 20px rgba(41, 35, 31, 0.08);
+}
+
+.journey-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(41, 35, 31, 0.14) 0%,
+    rgba(232, 91, 70, 0.7) 50%,
+    rgba(41, 35, 31, 0.14) 100%
+  );
+  background-size: 200% 100%;
+  animation: journeySweep 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-coral,
+  .journey-bar {
+    animation: none !important;
+  }
+  .section-hero {
+    background-attachment: scroll;
+  }
+}
+
+/* =========================================================
+   VISIBLE MOTION ENHANCEMENTS (PLAY PULSE, LINE DRAW, FLOAT)
+   ========================================================= */
+@keyframes hairlineGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0.65;
+  }
+}
+
+@keyframes playBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(232, 91, 70, 0.55);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 0 14px rgba(232, 91, 70, 0);
+  }
+}
+
+@keyframes diamondSpin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.15); }
+}
+
+.loc-line-left {
+  transform-origin: right center;
+  animation: hairlineGrow 0.9s var(--ease-out-expo) 0.2s both;
+}
+
+.loc-line-right {
+  transform-origin: left center;
+  animation: hairlineGrow 0.9s var(--ease-out-expo) 0.2s both;
+}
+
+.loc-diamond {
+  display: inline-block;
+  animation: diamondSpin 6s ease-in-out infinite;
+}
+
+.vsl-play-circle {
+  animation: playBreathe 2.6s ease-in-out infinite;
+}
+
+.hero-stat-item {
+  transition: background-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.hero-stat-item:hover {
+  background-color: rgba(255, 255, 255, 0.65);
+  transform: translateY(-2px);
+}
+
+.how-card,
+.proof-card {
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    box-shadow 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loc-line-left,
+  .loc-line-right,
+  .loc-diamond,
+  .vsl-play-circle {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   SLIM DARK EDITORIAL FOOTER
+   ========================================================= */
+.site-footer {
+  background-color: #1e221d;
+  color: var(--ivory);
+  border-top: 1px solid rgba(242, 239, 232, 0.14);
+  padding-block: 20px 22px;
+}
+
+.footer-brand-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(242, 239, 232, 0.12);
+}
+
+@media (min-width: 768px) {
+  .footer-brand-row {
+    flex-direction: row;
+  }
+}
+
+.footer-logo-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo-img {
+  height: 26px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.footer-brand {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ivory);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: rgba(242, 239, 232, 0.82);
+}
+
+.footer-email-link,
+.footer-modal-btn {
+  color: rgba(242, 239, 232, 0.88);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-email-link:hover,
+.footer-modal-btn:hover {
+  color: var(--coral);
+  text-decoration: underline;
+}
+
+.footer-dot {
+  color: var(--coral);
+  font-size: 10px;
+}
+
+.footer-disclaimer {
+  margin: 0 auto;
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(242, 239, 232, 0.68);
+  max-width: 82ch;
+}
+
+@media (min-width: 768px) {
+  .footer-disclaimer {
+    text-align: left;
+    margin: 0;
+  }
 }
