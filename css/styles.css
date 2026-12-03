@@ -366,6 +366,7 @@ select {
   color: var(--white);
   border: 1px solid var(--coral);
   border-radius: var(--radius-sm);
+  text-decoration: none;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -487,7 +488,7 @@ select {
 
 @media (min-width: 960px) {
   .hero-grid {
-    grid-template-columns: 1.05fr 1fr;
+    grid-template-columns: 0.96fr 1.12fr;
     gap: 44px;
   }
 }
@@ -968,7 +969,7 @@ select {
 
 .how-img-wrap {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--stone);
@@ -1306,7 +1307,7 @@ select {
 .deliverables-building-card {
   position: relative;
   margin: 18px 0 0;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--stone);
@@ -2343,89 +2344,103 @@ select {
   justify-content: center;
 }
 
-/* 6-Step Horizontal 21-Day Timeline */
-.timeline-card {
-  margin-top: 30px;
-  padding: 24px 20px;
-  border-radius: var(--radius-md);
-  background-color: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: 0 12px 30px rgba(41, 35, 31, 0.06);
-}
-
-.timeline-eyebrow {
-  margin: 0 0 20px;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--taupe);
-}
-
-.timeline-track {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px 12px;
-  position: relative;
-}
-
-@media (min-width: 820px) {
-  .timeline-track {
-    grid-template-columns: repeat(6, 1fr);
-    gap: 10px;
-  }
-  .timeline-track::before {
-    content: '';
-    position: absolute;
-    left: 8%;
-    right: 8%;
-    top: 20px;
-    height: 2px;
-    background: linear-gradient(90deg, var(--stone) 0%, var(--coral) 100%);
-    z-index: 0;
-  }
-}
-
-.timeline-step {
-  position: relative;
-  z-index: 1;
-  display: flex;
+.section-cta-stack {
   flex-direction: column;
   align-items: center;
+  gap: 14px;
+}
+
+.cta-subnote {
+  margin: 0;
+  max-width: 56ch;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(41, 35, 31, 0.14);
+  background-color: rgba(242, 239, 232, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 14px;
+  font-weight: 500;
   text-align: center;
-  gap: 10px;
-}
-
-.timeline-node {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--espresso);
-  color: var(--ivory);
-  border: 3px solid var(--ivory);
-  box-shadow: 0 6px 16px rgba(41, 35, 31, 0.16);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.timeline-step:last-child .timeline-node {
-  background-color: var(--coral);
-}
-
-.timeline-label {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
   color: var(--ink);
-  max-width: 14ch;
+}
+
+/* Pay-on-proof system */
+.btn-pill { border-radius: 999px; padding-inline: 30px; }
+.timeline-showcase {
+  margin-top: clamp(40px, 6vw, 80px);
+  padding: clamp(21px, 4.5vw, 60px);
+  display: grid;
+  gap: 24px;
+  background: #252b26;
+  color: #fff9ee;
+  border-radius: var(--radius-lg);
+}
+.timeline-headline {
+  margin: 0;
+  max-width: 22ch;
+  font: 400 clamp(1.8rem, 4vw, 3.25rem)/1.07 var(--font-serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.timeline-headline::before {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-bottom: 18px;
+  background: #eaa87b;
+}
+.timeline-accent:last-child { color: #f1b48b; }
+.timeline-sub { margin: 14px 0 0; max-width: 36ch; color: #e1ded3; }
+.timeline-highlight { background: transparent; color: inherit; font-weight: 700; }
+.timeline-track { list-style: none; margin: 0; padding: 0; }
+.timeline-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+}
+.timeline-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: calc(50% + 15px) auto auto 15px;
+  height: calc(100% - 30px);
+  width: 1px;
+  background: #817f6c;
+}
+.timeline-node {
+  flex: 0 0 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #898b77;
+  border-radius: 50%;
+  color: #e1d6bd;
+  font: 600 .75rem/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.timeline-label { font-size: 1rem; font-weight: 500; line-height: 1.3; }
+.timeline-step:last-child .timeline-node { background: #f1b48b; border-color: #f1b48b; color: #28271f; }
+.timeline-step:last-child .timeline-label { font-weight: 700; color: #f1b48b; }
+.timeline-action .btn-pill { width: 100%; min-height: 48px; border-radius: 6px; }
+@media (min-width: 760px) {
+  .timeline-showcase { grid-template-columns: 1.1fr 1fr; align-items: center; column-gap: 8%; }
+  .timeline-card { grid-column: 2; grid-row: 1 / 3; padding-left: 12%; border-left: 1px solid #54594d; }
+  .timeline-intro { align-self: end; }
+  .timeline-action { align-self: start; }
+  .timeline-action .btn-pill { width: auto; }
+  .timeline-step { min-height: 52px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-showcase.is-visible .timeline-node { animation: timeline-arrive .35s ease-out backwards; }
+  .timeline-showcase.is-visible .node-2 { animation-delay: .06s; }
+  .timeline-showcase.is-visible .node-3 { animation-delay: .12s; }
+  .timeline-showcase.is-visible .node-4 { animation-delay: .18s; }
+  .timeline-showcase.is-visible .node-5 { animation-delay: .24s; }
+  .timeline-showcase.is-visible .node-6 { animation-delay: .3s; }
+  @keyframes timeline-arrive { from { opacity: .3; transform: translateY(4px); } }
 }
 
 /* Velvet-Rope Disqualification Gate */
@@ -2632,4 +2647,417 @@ select {
   font-variant-numeric: tabular-nums;
   font-size: 12.5px;
   font-weight: 700;
+}
+
+/* =========================================================
+   DUBAI BUYER TIERS VISUAL GALLERY & AGENDA ICON CARDS
+   ========================================================= */
+.niche-gallery-wrap {
+  margin-top: 28px;
+}
+
+.niche-gallery-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  .niche-gallery-head {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+.niche-gallery-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.niche-gallery-sub {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--espresso);
+}
+
+.niche-gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .niche-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .niche-gallery-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+}
+
+.niche-card {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 28px rgba(41, 35, 31, 0.1);
+  background-color: var(--espresso);
+}
+
+.niche-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.75s var(--ease-out-expo);
+}
+
+.niche-card:hover .niche-card-img {
+  transform: scale(1.07);
+}
+
+.niche-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 23, 21, 0.05) 35%, rgba(23, 23, 21, 0.78) 100%);
+  pointer-events: none;
+}
+
+.niche-card-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background-color: rgba(242, 239, 232, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.niche-card-tag {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 2px;
+}
+
+.niche-card-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.agenda-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.agenda-card-top h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+/* =========================================================
+   06B. 6-CARD BROKERAGE OUTCOMES (NO IMAGES, MOBILE SWIPE)
+   ========================================================= */
+.outcomes-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 28px;
+}
+
+.outcomes-mobile-hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--coral);
+}
+
+@media (min-width: 720px) {
+  .outcomes-mobile-hint {
+    display: none;
+  }
+}
+
+.outcomes-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 720px) {
+  .outcomes-track {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .outcomes-track {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.outcome-card {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+  padding: 22px 18px;
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 30px rgba(41, 35, 31, 0.06);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
+}
+
+@media (min-width: 720px) {
+  .outcome-card {
+    flex: initial;
+  }
+}
+
+.outcome-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 38px rgba(41, 35, 31, 0.1);
+}
+
+.outcome-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--white);
+  margin-bottom: 12px;
+  box-shadow: 0 6px 16px rgba(41, 35, 31, 0.16);
+}
+
+.avatar-1 { background: #29231f; }
+.avatar-2 { background: #e85b46; }
+.avatar-3 { background: #5b4c42; }
+.avatar-4 { background: #b84a39; }
+.avatar-5 { background: #3b332d; }
+.avatar-6 { background: #d44b37; }
+
+.outcome-name {
+  margin: 0 0 3px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.outcome-role {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--taupe);
+}
+
+.outcome-chips {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.outcome-chip {
+  padding: 9px 8px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chip-before {
+  background-color: #fdeceb;
+  color: #b42318;
+}
+
+.chip-after {
+  background-color: #e6f6ec;
+  color: #117a37;
+}
+
+.chip-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.chip-val {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.outcome-story {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--espresso);
+  text-align: left;
+}
+/* Editorial surfaces and mobile reading rhythm */
+:root {
+  --taupe: #635d55;
+  --paper: #fbf9f5;
+  --hairline: #d7cfc2;
+}
+.brand-mark { color: #aa4831; flex: none; }
+.masthead-inner { gap: 12px; }
+.masthead-tag { max-width: 20ch; }
+.section-hero {
+  background-color: #252824;
+  background-image: linear-gradient(95deg, #1e241ff7, #252723cb 58%, #24242088), url('../assets/hero/dubai-skyline-sunrise.webp');
+  padding-block: clamp(30px, 4vw, 60px) 24px;
+}
+.hero-headline, .hero-subheadline { color: #fffaf2; }
+.hero-headline-italic { color: #f0d1af; }
+.hero-eyebrow { color: #eadbc8; }
+.hero-headline { text-wrap: balance; }
+.hero-subheadline, .hero-meta-strip, .hero-objection-pills li {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.hero-subheadline { font-weight: 400; margin-bottom: 16px; }
+.hero-objection-pills { gap: 6px 16px; margin-bottom: 16px; }
+.hero-objection-pills li, .hero-meta-text, .hero-meta-cap { color: #efe6d9; }
+.hero-meta-strip { border-radius: 0; border-top: 1px solid #ffffff46; padding-top: 14px; }
+.hero-urgency-pill { background: #222823; border: 1px solid #756f60; box-shadow: none; }
+.skip-video-link {
+  min-height: 44px;
+  padding: 10px 17px;
+  background: #f5e8d7;
+  color: #302920;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.skip-video-link:hover { background: white; color: #302920; }
+.hero-main-cta.is-revealed + .skip-video-link { background: transparent; color: white; text-decoration: underline; }
+.vsl-frame { border-color: #a69a84; box-shadow: 0 10px 28px #0003; }
+.section-summary, .section-deliverables, .section-proof { background: var(--paper); }
+.section-how, .section-closing { background: #eeeae2; }
+.section-agenda { background: #f6f3ee; }
+
+/* Alternating property photography and quiet editorial sections. */
+.section-problem { --section-photo: url('../assets/backgrounds/palm-arch.webp'); }
+.section-guarantee { --section-photo: url('../assets/backgrounds/highrise.webp'); }
+.section-fit { --section-photo: url('../assets/backgrounds/villa.webp'); }
+.section-proof { --section-photo: url('../assets/backgrounds/courtyard.webp'); }
+.section-closing { --section-photo: url('../assets/backgrounds/interior.webp'); }
+
+:is(.section-problem, .section-guarantee, .section-fit, .section-proof, .section-closing) {
+  background-color: var(--ivory);
+  background-image:
+    linear-gradient(to bottom, transparent 52%, var(--ivory) 100%),
+    linear-gradient(105deg, #f2efeaee 3%, #f2efe8d9 42%, #f2efe844 100%),
+    var(--section-photo);
+  background-position: center top;
+  background-size: 100% 100%, 100% 100%, cover;
+  background-repeat: no-repeat;
+}
+.timeline-showcase {
+  background-image: linear-gradient(100deg, #202721f5 8%, #202721d9 56%, #202721a8), url('../assets/backgrounds/balcony.webp');
+  background-size: cover;
+  background-position: center;
+}
+.section-closing .closing-cta-col { background: var(--paper); backdrop-filter: none; }
+.section-proof .proof-tab:not(.is-active) { background: var(--paper); }
+
+@media (max-width: 767px) {
+  :is(.section-problem, .section-guarantee, .section-fit, .section-proof, .section-closing) {
+    /* Keep the architectural detail at a natural scale on tall stacked layouts. */
+    background-size: 100% 24rem, 100% 24rem, auto 24rem;
+    background-position: center top, center top, 60% top;
+    background-image:
+      linear-gradient(to bottom, transparent 40%, var(--ivory) 100%),
+      linear-gradient(90deg, #f2efe8ed, #f2efe8be 62%, #f2efe877),
+      var(--section-photo);
+  }
+}
+.section-title, .guarantee-headline, .closing-headline { text-wrap: balance; }
+.eyebrow-rule { background: linear-gradient(to right, #b34d35 36px, var(--hairline) 36px); }
+.summary-grid, .how-card, .deliverable-card, .compare-card, .fit-card, .agenda-card, .outcome-card {
+  background-color: var(--paper);
+  border-color: var(--hairline);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 3px 12px #33251809;
+}
+.compare-after, .fit-yes { background-color: #f4f4eb; border-top: 3px solid #657455; }
+.summary-icon-badge { border-radius: 50%; }
+.guarantee-shell { background-image: linear-gradient(115deg, #272c26, #38352e); }
+.proof-tab { min-height: 44px; }
+.niche-card-caption { background: #faf5ee; backdrop-filter: none; }
+.niche-card-tag, .chip-tag { font-size: .7rem; letter-spacing: .07em; }
+.outcome-card { align-items: flex-start; text-align: left; }
+.outcome-avatar { width: 44px; height: 44px; box-shadow: none; }
+.outcome-story, .summary-desc { font-size: 1rem; line-height: 1.55; }
+.closing-cta-col { scroll-margin-top: 16px; min-width: 0; }
+.sticky-audit-inner { background: #faf7f0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.btn-coral { background-color: #b7432e; }
+.btn-coral:hover { background-color: #9c3826; }
+:focus-visible { outline: 3px solid #3385b0; outline-offset: 3px; }
+
+@media (max-width: 767px) {
+  .section-hero {
+    background-image: linear-gradient(180deg, #202622ef, #222721dc 55%, #232622ac), url('../assets/hero/dubai-skyline-sunrise-mobile.webp');
+  }
+  .hero-grid { gap: 20px; }
+  .hero-headline { font-size: clamp(2.15rem, 9.6vw, 3.7rem); }
+  .hero-headline-italic { font-size: .69em; line-height: 1.13; }
+  .hero-eyebrow, .hero-urgency-pill { letter-spacing: .075em; }
+  .hero-meta-strip { gap: 4px; }
+  .closing-cta-col input, .closing-cta-col select, .audit-popup-modal input, .audit-popup-modal select { font-size: 1rem; }
+  [data-parallax] { will-change: auto; }
+  .outcomes-track { scrollbar-color: #a18b74 #e4ded4; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-mark path { stroke-dasharray: 160; animation: buildMark .75s ease-out both; }
+  @keyframes buildMark { from { stroke-dashoffset: 160; } to { stroke-dashoffset: 0; } }
+  .vsl-play-circle::after, .sticky-pulse-dot { animation-iteration-count: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
 }

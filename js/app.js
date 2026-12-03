@@ -153,23 +153,9 @@
       { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
     );
 
-    function revealVisibleOnScroll() {
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      targets.forEach(function (el) {
-        if (el.classList.contains('is-visible')) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= vh + 100) {
-          el.classList.add('is-visible');
-          observer.unobserve(el);
-        }
-      });
-    }
-
     targets.forEach(function (el) {
       observer.observe(el);
     });
-    window.addEventListener('scroll', revealVisibleOnScroll, { passive: true });
-    revealVisibleOnScroll();
   }
 
   /* =========================================================
@@ -184,7 +170,7 @@
         const source = btn.getAttribute('data-scroll-to-form') || 'cta';
         trackEvent('cta_click', { source: source });
         if (!formSection) return;
-        formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        formSection.scrollIntoView({ behavior: 'auto', block: 'start' });
         if (firstInput) {
           window.setTimeout(function () {
             firstInput.focus({ preventScroll: true });
@@ -744,28 +730,10 @@
     const popupBackdrop = document.getElementById('audit-popup-backdrop');
     const popupCloseBtn = document.getElementById('popup-close-btn');
 
-    const POPUP_DISMISSED_KEY = 'dle_popup_dismissed_v1';
-    let popupOpened = false;
-
-    function markDismissed() {
-      try {
-        window.sessionStorage.setItem(POPUP_DISMISSED_KEY, '1');
-      } catch {
-        // Ignore storage errors
-      }
-    }
-
-    function wasDismissed() {
-      try {
-        return window.sessionStorage.getItem(POPUP_DISMISSED_KEY) === '1';
-      } catch {
-        return false;
-      }
-    }
-
     function openPopup(source) {
       if (!popupBackdrop) return;
-      popupOpened = true;
+      document.querySelector('.page-shell').inert = true;
+      stickyBar.inert = true;
       popupBackdrop.hidden = false;
       trackEvent('popup_form_open', { source: source || 'timer' });
       const firstInput = document.getElementById('popup-audit-name');
@@ -775,10 +743,12 @@
     function closePopup() {
       if (!popupBackdrop || popupBackdrop.hidden) return;
       popupBackdrop.hidden = true;
-      markDismissed();
+      document.querySelector('.page-shell').inert = false;
+      stickyBar.inert = false;
+      stickyBtn.focus({ preventScroll: true });
     }
 
-    bindAuditForm('popup-', markDismissed);
+    bindAuditForm('popup-');
 
     if (popupCloseBtn) {
       popupCloseBtn.addEventListener('click', closePopup);
@@ -805,20 +775,13 @@
       const formObserver = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
+            stickyBar.inert = entry.isIntersecting || (popupBackdrop && !popupBackdrop.hidden);
             stickyBar.classList.toggle('is-hidden-near-form', entry.isIntersecting);
           });
         },
         { threshold: 0.1 }
       );
       formObserver.observe(closingFormSection);
-    }
-
-    if (popupBackdrop && !wasDismissed()) {
-      window.setTimeout(function () {
-        if (!popupOpened && !wasDismissed()) {
-          openPopup('3s_timer');
-        }
-      }, 3000);
     }
 
     if (stickyTimer) {
@@ -914,7 +877,8 @@
     }
 
     const progressBar = document.getElementById('scroll-progress-bar');
-    const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+    const parallaxEls = window.matchMedia('(hover: hover) and (min-width: 960px)').matches
+      ? Array.from(document.querySelectorAll('[data-parallax]')) : [];
     if (progressBar || parallaxEls.length) {
       let ticking = false;
 
@@ -987,6 +951,46 @@
   }
 
   /* =========================================================
+     CALENDLY DIRECT CTA HANDLER
+     ========================================================= */
+  function initCalendlyCtas() {
+    const ctas = document.querySelectorAll('[data-calendly-cta]');
+    const backdrop = document.getElementById('calendly-backdrop');
+    const closeBtn = document.getElementById('calendly-close-btn');
+
+    function closeModal() {
+      if (backdrop) backdrop.hidden = true;
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    if (backdrop) {
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeModal();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop && !backdrop.hidden) closeModal();
+    });
+
+    ctas.forEach(function (cta) {
+      const configuredUrl = (SITE_CONFIG.calendarUrl || '').trim();
+      if (configuredUrl) {
+        cta.setAttribute('href', configuredUrl);
+        cta.setAttribute('target', '_blank');
+        cta.setAttribute('rel', 'noopener noreferrer');
+      }
+      cta.addEventListener('click', function (e) {
+        const source = cta.getAttribute('data-calendly-cta') || 'unknown';
+        trackEvent('calendly_cta_click', { source: source });
+        if (!configuredUrl && backdrop) {
+          e.preventDefault();
+          backdrop.hidden = false;
+        }
+      });
+    });
+  }
+
+  /* =========================================================
      BOOT
      ========================================================= */
   initMetaPixel();
@@ -999,5 +1003,6 @@
   initFaqAccordions();
   initLeadForm();
   initStickyAndPopup();
+  initCalendlyCtas();
   initLegalModal();
 })();
