@@ -3891,6 +3891,31 @@ select {
   max-width: 82ch;
 }
 
+.how-img-phone,
+.proof-img-phone {
+  object-position: center 42%;
+}
+
+/* Uniform 4:3 edge-to-edge showcase cards in How It Works */
+.how-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.how-img-wrap {
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.how-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
 @media (min-width: 768px) {
   .footer-disclaimer {
     text-align: left;
