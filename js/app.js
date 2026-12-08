@@ -1137,6 +1137,9 @@
     }
 
     const params = new URLSearchParams(window.location.search);
+    if (window.fbq && SITE_CONFIG.metaPixelId) {
+      window.fbq('track', 'Lead');
+    }
     const ref = (data && data.submissionId) || params.get('ref') || '';
     const route = (data && data.route) || params.get('route') || 'priority';
     const isPriority = route !== 'review';
