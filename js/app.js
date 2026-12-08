@@ -9,6 +9,8 @@
     contactEmail: 'Pranshuladslancer@gmail.com',
     // Google Apps Script Web App URL (or Make/Zapier webhook) for Google Sheets Columns A-R + Waitlist tab.
     googleSheetsWebhookUrl: 'https://script.google.com/macros/s/AKfycbyYafazEnRs5_DSWu4daOq7RyBO0dIuPwtAQnl-M4CH54tWtQgBe8-zpCzudsPu0-uO/exec',
+    // GoHighLevel booking widget URL for landing page CTAs
+    ghlBookingUrl: 'https://api.hiighvance.com/widget/bookings/1-on-1-with-adslancer',
     // Calendly URLs for Priority vs. Review routing
     priorityCalendlyUrl: 'https://calendly.com/adarsh-theadslancer/30min', // Event: "Free 20-Minute Lead Audit"
     reviewCalendlyUrl: 'https://calendly.com/adarsh-theadslancer/30min',   // Event: "Lead Audit – Review" (replace if using a separate limited-slots link)
@@ -22,7 +24,7 @@
     // WhatsApp confirmation fallback
     whatsappUrl: 'https://wa.me/917000553841',
     // Optional Meta Pixel ID
-    metaPixelId: '',
+    metaPixelId: '749538954568409',
   };
 
   const BRIEFING_CHAPTERS = [
@@ -283,10 +285,51 @@
      SMOOTH SCROLL BUTTONS (ALL CTAs OPEN SAME FORM)
      ========================================================= */
   function initScrollButtons() {
+    const ghlBackdrop = document.getElementById('ghl-audit-backdrop');
+    const ghlCloseBtn = document.getElementById('ghl-close-btn');
+    const ghlFrameWrap = document.getElementById('ghl-modal-frame-wrap');
+    let ghlIframeMounted = false;
+
+    function openGhlModal() {
+      if (!ghlBackdrop || !ghlFrameWrap) return;
+      if (!ghlIframeMounted) {
+        const iframe = document.createElement('iframe');
+        iframe.src = SITE_CONFIG.ghlBookingUrl;
+        iframe.title = 'Book Your 1-on-1 Free Lead Audit';
+        iframe.className = 'ghl-form-iframe';
+        iframe.loading = 'eager';
+        ghlFrameWrap.appendChild(iframe);
+        ghlIframeMounted = true;
+      }
+      ghlBackdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (ghlCloseBtn) ghlCloseBtn.focus();
+    }
+
+    function closeGhlModal() {
+      if (!ghlBackdrop || ghlBackdrop.hidden) return;
+      ghlBackdrop.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    if (ghlCloseBtn) ghlCloseBtn.addEventListener('click', closeGhlModal);
+    if (ghlBackdrop) {
+      ghlBackdrop.addEventListener('click', function (e) {
+        if (e.target === ghlBackdrop) closeGhlModal();
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeGhlModal();
+    });
+
     document.querySelectorAll('[data-audit-cta]').forEach(function (link) {
-      link.addEventListener('click', function () {
+      link.addEventListener('click', function (e) {
         const source = link.getAttribute('data-audit-cta') || 'unknown';
         trackEvent('cta_click', { source: source });
+        if (ghlBackdrop && SITE_CONFIG.ghlBookingUrl) {
+          e.preventDefault();
+          openGhlModal();
+        }
       });
     });
 

@@ -10,7 +10,11 @@
  *    - Execute as: Me
  *    - Who has access: Anyone
  * 5. Copy the Web App URL into SITE_CONFIG.googleSheetsWebhookUrl in js/app.js.
+ * 6. (Optional Meta CAPI) In Apps Script -> Project Settings -> Script Properties,
+ *    add property `META_CAPI_TOKEN` with your Meta Conversions API access token.
  */
+
+const META_PIXEL_ID = '749538954568409';
 
 const LEADS_HEADERS = [
   'Date',
@@ -209,6 +213,62 @@ function jsonResponse(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
+function sha256Hex(value) {
+  const digest = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(value || ''), Utilities.Charset.UTF_8);
+  return digest
+    .map(function (b) {
+      const v = b < 0 ? b + 256 : b;
+      return ('0' + v.toString(16)).slice(-2);
+    })
+    .join('');
+}
+
+function sendMetaCapiLead(data, evaluated) {
+  try {
+    const token = PropertiesService.getScriptProperties().getProperty('META_CAPI_TOKEN');
+    if (!token || !META_PIXEL_ID) return;
+
+    const normEmail = String(data.email || '').trim().toLowerCase();
+    const normPhone = String(data.whatsappNumber || '').replace(/\D/g, '');
+    const nameParts = String(data.fullName || '').trim().toLowerCase().split(/\s+/);
+    const fn = nameParts[0] || '';
+    const ln = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';
+
+    const userData = {};
+    if (normEmail) userData.em = [sha256Hex(normEmail)];
+    if (normPhone) userData.ph = [sha256Hex(normPhone)];
+    if (fn) userData.fn = [sha256Hex(fn)];
+    if (ln) userData.ln = [sha256Hex(ln)];
+
+    const payload = {
+      data: [
+        {
+          event_name: 'Lead',
+          event_time: Math.floor(Date.now() / 1000),
+          event_id: String(data.eventId || ''),
+          action_source: 'website',
+          event_source_url: String(data.sourceUrl || ''),
+          user_data: userData,
+          custom_data: {
+            route: evaluated.route,
+            tier: evaluated.tier,
+            score: evaluated.score,
+          },
+        },
+      ],
+    };
+
+    UrlFetchApp.fetch('https://graph.facebook.com/v21.0/' + META_PIXEL_ID + '/events?access_token=' + encodeURIComponent(token), {
+      method: 'post',
+      contentType: 'application/json',
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true,
+    });
+  } catch (err) {
+    // Non-blocking: never fail Sheet persistence if CAPI request fails
+  }
+}
+
 function doPost(e) {
   try {
     const raw = (e && e.postData && e.postData.contents) || '';
@@ -274,6 +334,10 @@ function doPost(e) {
         ? 'Explicit Waitlist Opt-In'
         : 'Server Score: ' + evaluated.score + ' (' + evaluated.tier + ') | Ref: ' + sanitizeCell(data.submissionId),
     ]);
+
+    if (targetName === 'Leads') {
+      sendMetaCapiLead(data, evaluated);
+    }
 
     return jsonResponse({
       ok: true,
