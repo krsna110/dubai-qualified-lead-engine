@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 
-<body class="audit-page-body">
+<body class="audit-page-body thankyou-page-body">
   <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
   <div class="page-shell">
     <!-- Centered Logo Header + Back to Overview -->
@@ -35,25 +35,30 @@
     </header>
 
     <main>
-      <section class="section section-audit-page" aria-labelledby="thankyou-heading">
-        <div class="container">
-          <div class="audit-page-card closing-cta-col">
-            <div id="thankyou-page-card" class="thankyou-card thankyou-simple" role="status" aria-live="polite">
-              <div class="thankyou-check" aria-hidden="true">&#10003;</div>
-              <p class="thankyou-eyebrow" id="ty-eyebrow">REQUEST RECEIVED</p>
-              <h1 id="thankyou-heading" class="thankyou-title">Thank you.</h1>
-              <p class="thankyou-copy" id="ty-copy">
-                Your submission is confirmed. Our team will be in touch with you shortly.
-              </p>
-              <div class="thankyou-actions" id="ty-actions">
-                <a href="index.html" class="btn-coral">
-                  Back to Home &rarr;
-                </a>
-                <a href="https://wa.me/917000553841" target="_blank" rel="noopener noreferrer"
-                  class="btn-outline" id="ty-whatsapp-btn">
-                  Message Us on WhatsApp &rarr;
-                </a>
-              </div>
+      <section class="section section-audit-page section-thankyou-page" aria-labelledby="thankyou-heading">
+        <div class="container thankyou-container">
+          <div id="thankyou-page-card" class="thankyou-hero-card" role="status" aria-live="polite">
+            <div class="thankyou-badge ty-anim ty-anim-1" aria-hidden="true">
+              <span class="thankyou-badge-ring"></span>
+              <svg class="thankyou-check-svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+                <path class="thankyou-check-path" d="M6.5 14.5L11.5 19.5L21.5 9" stroke="currentColor"
+                  stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <p class="thankyou-eyebrow ty-anim ty-anim-2" id="ty-eyebrow">REQUEST RECEIVED</p>
+            <h1 id="thankyou-heading" class="thankyou-title ty-anim ty-anim-3">Thank you.</h1>
+            <div class="thankyou-rule ty-anim ty-anim-3" aria-hidden="true"></div>
+            <p class="thankyou-copy ty-anim ty-anim-4" id="ty-copy">
+              Your submission is confirmed. Our team will review your details and reach out shortly.
+            </p>
+            <div class="thankyou-actions ty-anim ty-anim-5" id="ty-actions">
+              <a href="index.html" class="btn-coral thankyou-btn">
+                Back to Home &rarr;
+              </a>
+              <a href="https://wa.me/917000553841" target="_blank" rel="noopener noreferrer"
+                class="btn-outline thankyou-btn" id="ty-whatsapp-btn">
+                Message Us on WhatsApp &rarr;
+              </a>
             </div>
           </div>
         </div>
