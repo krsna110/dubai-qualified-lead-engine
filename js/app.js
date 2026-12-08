@@ -1122,10 +1122,7 @@
     const card = document.getElementById('thankyou-page-card');
     if (!card) return;
 
-    const eyebrowEl = document.getElementById('ty-eyebrow');
-    const headingEl = document.getElementById('ty-heading');
-    const copyEl = document.getElementById('ty-copy');
-    const calBtn = document.getElementById('ty-calendly-btn');
+    const headingEl = document.getElementById('thankyou-heading');
     const waBtn = document.getElementById('ty-whatsapp-btn');
 
     let data = null;
@@ -1136,69 +1133,20 @@
       data = null;
     }
 
-    const params = new URLSearchParams(window.location.search);
     if (window.fbq && SITE_CONFIG.metaPixelId) {
       window.fbq('track', 'Lead');
     }
-    const ref = (data && data.submissionId) || params.get('ref') || '';
-    const route = (data && data.route) || params.get('route') || 'priority';
-    const isPriority = route !== 'review';
-    const eventName =
-      (data && data.calendlyEventName) ||
-      (isPriority ? 'Free 20-Minute Lead Audit' : 'Lead Audit – Review');
 
-    if (eyebrowEl) {
-      eyebrowEl.textContent =
-        eventName.toUpperCase() + (ref ? ' • REF ' + ref : '');
-    }
     if (headingEl && data && data.fullName) {
       headingEl.textContent = 'Thank you, ' + data.fullName + '.';
     }
-    if (copyEl && data && data.companyName) {
-      copyEl.textContent =
-        'We have recorded your audit details for ' +
-        data.companyName +
-        (data.whatsappNumber ? ' (' + data.whatsappNumber + ')' : '') +
-        '. Please pick your 20-minute slot on Calendly or message us on WhatsApp below.';
-    }
-
-    const baseCalUrl = isPriority
-      ? (SITE_CONFIG.priorityCalendlyUrl || '').trim()
-      : (SITE_CONFIG.reviewCalendlyUrl || '').trim();
-
-    if (calBtn && baseCalUrl) {
-      const sep = baseCalUrl.includes('?') ? '&' : '?';
-      let href =
-        baseCalUrl +
-        sep +
-        'utm_source=dubai_lead_engine&utm_medium=' +
-        encodeURIComponent(route) +
-        '&utm_campaign=21_day_pilot';
-      if (data && data.fullName) href += '&name=' + encodeURIComponent(data.fullName);
-      if (data && data.email) href += '&email=' + encodeURIComponent(data.email);
-      if (data && data.tier) href += '&utm_content=' + encodeURIComponent(data.tier);
-      calBtn.setAttribute('href', href);
-      calBtn.textContent = 'Book ' + eventName + ' \u2192';
-      calBtn.addEventListener('click', function () {
-        trackEvent('booking_click', { route: route, channel: 'calendly' });
-      });
-    }
 
     if (waBtn && SITE_CONFIG.whatsappUrl) {
-      const waText = encodeURIComponent(
-        data && data.companyName
-          ? 'Hi, I completed the Lead Audit routing form for ' +
-              data.companyName +
-              (ref ? ' (Ref: ' + ref + ')' : '') +
-              '. My name is ' +
-              (data.fullName || '') +
-              '.'
-          : 'Hi, I just requested a Free 20-Minute Lead Audit.'
-      );
+      const waText = encodeURIComponent('Hi, I just submitted my details on the Dubai Qualified Lead Engine page.');
       const sep = SITE_CONFIG.whatsappUrl.includes('?') ? '&' : '?';
       waBtn.setAttribute('href', SITE_CONFIG.whatsappUrl + sep + 'text=' + waText);
       waBtn.addEventListener('click', function () {
-        trackEvent('booking_click', { route: route, channel: 'whatsapp' });
+        trackEvent('booking_click', { channel: 'whatsapp' });
       });
     }
   }

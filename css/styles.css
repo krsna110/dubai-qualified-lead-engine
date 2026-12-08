@@ -2112,6 +2112,37 @@ select {
   }
 }
 
+/* Simple Thank You Page Card */
+.thankyou-simple {
+  text-align: center;
+  padding: 20px 8px;
+}
+
+.thankyou-simple .thankyou-copy {
+  max-width: 46ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.thankyou-simple .thankyou-actions {
+  justify-content: center;
+}
+
+.thankyou-check {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(232, 91, 70, 0.12);
+  border: 1px solid rgba(232, 91, 70, 0.35);
+  color: var(--coral);
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* =========================================================
    STICKY BOTTOM CTA & 3-SECOND POPUP FORM
    ========================================================= */
