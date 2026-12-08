@@ -54,6 +54,10 @@ select {
   font-family: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .page-shell {
   min-height: 100vh;
   overflow-x: hidden;

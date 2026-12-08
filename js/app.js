@@ -15,7 +15,7 @@
     // Optional external Follow-Up Kit URL; if empty (''), opens the built-in interactive Kit modal.
     followUpKitUrl: '',
     // Optional VSL URL (direct .mp4/.webm or Wistia/Vimeo/Vidalytics/YouTube embed URL).
-    vslVideoUrl: 'https://www.youtube.com/embed/l4um3SmAnqQ?autoplay=1&rel=0',
+    vslVideoUrl: 'https://www.youtube.com/embed/l4um3SmAnqQ?autoplay=1&rel=0&playsinline=1',
     vslProvider: 'youtube', // 'html5' | 'wistia' | 'vimeo' | 'vidalytics' | 'youtube'
     // Real remaining monthly onboarding spots (0-5) or null to hide count.
     remainingSpots: null,
@@ -452,7 +452,8 @@
         const iframe = document.createElement('iframe');
         iframe.src = url;
         iframe.title = 'Dubai Qualified Lead Engine Briefing Video';
-        iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         iframe.allowFullscreen = true;
         iframe.className = 'vsl-embed-frame';
         activeMount.appendChild(iframe);
