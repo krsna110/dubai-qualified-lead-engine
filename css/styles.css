@@ -690,6 +690,14 @@ select {
   height: 100%;
 }
 
+.vsl-embed-frame,
+.vsl-video-el {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 .vsl-active-wrap,
 .vsl-briefing-player {
   position: relative;

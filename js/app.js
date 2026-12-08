@@ -6,7 +6,7 @@
   'use strict';
 
   const SITE_CONFIG = {
-    contactEmail: 'hello@dubaileadengine.ae',
+    contactEmail: 'Pranshuladslancer@gmail.com',
     // Google Apps Script Web App URL (or Make/Zapier webhook) for Google Sheets Columns A-R + Waitlist tab.
     googleSheetsWebhookUrl: 'https://script.google.com/macros/s/AKfycbyYafazEnRs5_DSWu4daOq7RyBO0dIuPwtAQnl-M4CH54tWtQgBe8-zpCzudsPu0-uO/exec',
     // Calendly URLs for Priority vs. Review routing
@@ -15,12 +15,12 @@
     // Optional external Follow-Up Kit URL; if empty (''), opens the built-in interactive Kit modal.
     followUpKitUrl: '',
     // Optional VSL URL (direct .mp4/.webm or Wistia/Vimeo/Vidalytics/YouTube embed URL).
-    vslVideoUrl: '',
-    vslProvider: 'html5', // 'html5' | 'wistia' | 'vimeo' | 'vidalytics' | 'youtube'
+    vslVideoUrl: 'https://www.youtube.com/embed/l4um3SmAnqQ?autoplay=1&rel=0',
+    vslProvider: 'youtube', // 'html5' | 'wistia' | 'vimeo' | 'vidalytics' | 'youtube'
     // Real remaining monthly onboarding spots (0-5) or null to hide count.
     remainingSpots: null,
     // WhatsApp confirmation fallback
-    whatsappUrl: 'https://wa.me/971500000000',
+    whatsappUrl: 'https://wa.me/917000553841',
     // Optional Meta Pixel ID
     metaPixelId: '',
   };
@@ -452,7 +452,7 @@
         const iframe = document.createElement('iframe');
         iframe.src = url;
         iframe.title = 'Dubai Qualified Lead Engine Briefing Video';
-        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
         iframe.allowFullscreen = true;
         iframe.className = 'vsl-embed-frame';
         activeMount.appendChild(iframe);
