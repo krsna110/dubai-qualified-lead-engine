@@ -1133,10 +1133,6 @@
       data = null;
     }
 
-    if (window.fbq && SITE_CONFIG.metaPixelId) {
-      window.fbq('track', 'Lead');
-    }
-
     if (headingEl && data && data.fullName) {
       headingEl.textContent = 'Thank you, ' + data.fullName + '.';
     }
