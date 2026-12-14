@@ -4419,10 +4419,10 @@ select {
 }
 
 .landing-page-body .hero-headline {
-  color: #cf452f;
+  color: #eb5d47;
   font-weight: 700;
-  -webkit-text-stroke: 0.55px rgba(207, 69, 47, 0.85);
-  text-shadow: 0 3px 16px rgba(17, 13, 10, 0.42);
+  -webkit-text-stroke: 0.25px rgba(235, 93, 71, 0.55);
+  text-shadow: 0 2px 14px rgba(17, 13, 10, 0.48);
 }
 
 .landing-page-body .hero-headline-italic {
