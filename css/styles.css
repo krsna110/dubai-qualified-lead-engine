@@ -4323,6 +4323,10 @@ select {
   flex-shrink: 0;
 }
 
+.landing-page-body .site-footer {
+  padding-bottom: 112px;
+}
+
 /* Compact Converting Card in Hero (replaces VSL on landing page) */
 .hero-convert-card {
   background: rgba(23, 23, 21, 0.72);
