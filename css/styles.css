@@ -4932,10 +4932,10 @@ select {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -80%;
+  left: 0;
   width: 55%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-  transform: skewX(-22deg);
+  transform: translateX(-160%) skewX(-22deg);
   pointer-events: none;
   animation: lpCtaGlint 4.8s 1.5s ease-in-out infinite;
 }
@@ -5031,11 +5031,11 @@ select {
 
   0%,
   68% {
-    left: -80%;
+    transform: translateX(-160%) skewX(-22deg);
   }
 
   100% {
-    left: 145%;
+    transform: translateX(320%) skewX(-22deg);
   }
 }
 

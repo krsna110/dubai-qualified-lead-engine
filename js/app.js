@@ -282,21 +282,14 @@
       if (ghlCloseBtn) ghlCloseBtn.focus();
     }
 
-    // Warm-mount the GoHighLevel booking widget in the background after initial page load
-    // so clicking any CTA opens the calendar instantly without waiting ~2.3s for GHL TTFB.
+    // Pre-mount GoHighLevel iframe only on CTA intent (hover/touch/focus/click)
+    // so initial page load & Lighthouse stay free of heavy 3rd-party GHL scripts.
     if (ghlFrameWrap && SITE_CONFIG.ghlBookingUrl) {
-      const schedulePreload = function () {
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(mountGhlIframe, { timeout: 1500 });
-        } else {
-          window.setTimeout(mountGhlIframe, 800);
-        }
-      };
-      if (document.readyState === 'complete') {
-        schedulePreload();
-      } else {
-        window.addEventListener('load', schedulePreload, { once: true });
-      }
+      document.querySelectorAll('[data-audit-cta]').forEach(function (cta) {
+        cta.addEventListener('pointerenter', mountGhlIframe, { once: true, passive: true });
+        cta.addEventListener('touchstart', mountGhlIframe, { once: true, passive: true });
+        cta.addEventListener('focus', mountGhlIframe, { once: true });
+      });
     }
 
     function closeGhlModal() {
@@ -329,7 +322,9 @@
     const stickyBar = document.getElementById('sticky-audit-bar');
     if (stickyBar) {
       const bottomCta = document.querySelector('.section-closing .section-cta-center');
+      let stickyRaf = 0;
       function updateStickyBar() {
+        stickyRaf = 0;
         const hasScrolled = window.scrollY > 40;
         let nearBottom = false;
         if (bottomCta) {
@@ -340,8 +335,11 @@
         stickyBar.classList.toggle('is-hidden-near-form', !show);
         stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
       }
-      window.addEventListener('scroll', updateStickyBar, { passive: true });
-      window.addEventListener('resize', updateStickyBar, { passive: true });
+      function scheduleStickyUpdate() {
+        if (!stickyRaf) stickyRaf = window.requestAnimationFrame(updateStickyBar);
+      }
+      window.addEventListener('scroll', scheduleStickyUpdate, { passive: true });
+      window.addEventListener('resize', scheduleStickyUpdate, { passive: true });
       updateStickyBar();
     }
 
