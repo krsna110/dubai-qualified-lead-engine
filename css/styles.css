@@ -4303,20 +4303,20 @@ select {
 .landing-page-body .btn-coral,
 .landing-page-body .skip-video-link,
 .landing-page-body .hero-main-cta.is-revealed + .skip-video-link {
-  background: #171715;
-  background-color: #171715;
+  background: #e85b46;
+  background-color: #e85b46;
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 10px 26px rgba(23, 23, 21, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 26px rgba(232, 91, 70, 0.28);
   text-decoration: none;
 }
 
 .landing-page-body .btn-coral:hover:not(:disabled),
 .landing-page-body .skip-video-link:hover {
-  background: #29231f;
-  background-color: #29231f;
+  background: #d44b37;
+  background-color: #d44b37;
   color: #ffffff;
-  box-shadow: 0 14px 32px rgba(23, 23, 21, 0.28);
+  box-shadow: 0 14px 32px rgba(212, 75, 55, 0.36);
 }
 
 .landing-page-body .sticky-audit-btn {
