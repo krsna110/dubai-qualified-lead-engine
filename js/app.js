@@ -1,6 +1,6 @@
 /**
  * Dubai Qualified Lead Engine — Complete Funnel, 6-Question Routing & MQL Scoring
- * Configure SITE_CONFIG below with your Calendly URLs, Google Sheets webhook, VSL URL & Meta Pixel ID.
+ * Configure SITE_CONFIG below with your Calendly URLs, Google Sheets webhook & VSL URL.
  */
 (function () {
   'use strict';
@@ -23,8 +23,6 @@
     remainingSpots: null,
     // WhatsApp confirmation fallback
     whatsappUrl: 'https://wa.me/917000553841',
-    // Optional Meta Pixel ID
-    metaPixelId: '749538954568409',
   };
 
   const BRIEFING_CHAPTERS = [
@@ -56,40 +54,11 @@
   document.documentElement.classList.add('js-ready');
 
   /* =========================================================
-     META PIXEL & ANALYTICS EVENT HOOKS
+     ANALYTICS EVENT HOOKS
      ========================================================= */
-  function initMetaPixel() {
-    if (!SITE_CONFIG.metaPixelId || window.fbq) return;
-
-    const n = (window.fbq = function () {
-      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
-    });
-    if (!window._fbq) window._fbq = n;
-    n.push = n;
-    n.loaded = true;
-    n.version = '2.0';
-    n.queue = [];
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.appendChild(script);
-
-    window.fbq('init', SITE_CONFIG.metaPixelId);
-    window.fbq('track', 'PageView');
-  }
-
-  function trackEvent(eventName, payload, eventId) {
+  function trackEvent(eventName, payload) {
     window.__dleEvents = window.__dleEvents || [];
     window.__dleEvents.push({ event: eventName, payload: payload || {}, ts: Date.now() });
-
-    if (window.fbq && SITE_CONFIG.metaPixelId) {
-      if (eventName === 'lead_submit') {
-        window.fbq('track', 'Lead', payload || {}, eventId ? { eventID: eventId } : undefined);
-      } else {
-        window.fbq('trackCustom', eventName, payload || {});
-      }
-    }
   }
 
   function generateEventId() {
@@ -1150,7 +1119,6 @@
   /* =========================================================
      BOOT
      ========================================================= */
-  initMetaPixel();
   renderRemainingSpots();
   initScrollAndMotion();
   initScrollButtons();
