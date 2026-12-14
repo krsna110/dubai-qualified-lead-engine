@@ -305,23 +305,20 @@
     const stickyBar = document.getElementById('sticky-audit-bar');
     if (stickyBar) {
       const bottomCta = document.querySelector('.section-closing .section-cta-center');
-      let stickyTimerReady = false;
       function updateStickyBar() {
+        const hasScrolled = window.scrollY > 40;
         let nearBottom = false;
         if (bottomCta) {
           const r = bottomCta.getBoundingClientRect();
           nearBottom = r.top < window.innerHeight - 40 && r.bottom > 0;
         }
-        const show = stickyTimerReady && !nearBottom;
+        const show = hasScrolled && !nearBottom;
         stickyBar.classList.toggle('is-hidden-near-form', !show);
         stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
       }
-      window.setTimeout(function () {
-        stickyTimerReady = true;
-        updateStickyBar();
-      }, 3000);
       window.addEventListener('scroll', updateStickyBar, { passive: true });
       window.addEventListener('resize', updateStickyBar, { passive: true });
+      updateStickyBar();
     }
 
     document.querySelectorAll('[data-scroll-to-form]').forEach(function (btn) {
