@@ -4869,21 +4869,25 @@ select {
 }
 
 .landing-page-body .hero-headline-italic {
-  display: inline-block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 14px auto 0;
-  padding: 8px 20px;
-  border-radius: 10px;
-  background: rgba(23, 23, 21, 0.82);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(232, 91, 70, 0.42);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
-  color: #ff6b54;
+  display: block;
+  margin-top: 14px;
   font-weight: 400;
   -webkit-text-stroke: 0;
   text-shadow: none;
+  color: #d94c37;
+  line-height: 1.42;
+}
+
+.landing-page-body .hero-white-highlighter {
+  display: inline;
+  padding: 2px 14px 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 50' preserveAspectRatio='none'%3E%3Cpath d='M8,14 C55,6 145,4 288,10 C296,11 298,21 292,33 C286,43 245,45 155,44 C78,44 22,46 6,38 C1,33 2,18 8,14 Z' fill='rgba(255,255,255,0.95)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.22));
 }
 
 .landing-page-body .hero-headline .hand-stroke path {
