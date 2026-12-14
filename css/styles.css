@@ -4822,6 +4822,14 @@ select {
   letter-spacing: 0.11em;
 }
 
+.landing-page-body .hero-subheadline {
+  font-size: clamp(14px, 1.3vw, 16px);
+  line-height: 1.45;
+  margin-bottom: 12px;
+  padding: 4px 8px;
+  max-width: 52ch;
+}
+
 .landing-page-body .hero-headline {
   color: #fffaf2;
   font-weight: 700;
