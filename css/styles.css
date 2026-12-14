@@ -4418,6 +4418,25 @@ select {
   }
 }
 
+.landing-page-body .hero-headline {
+  color: #cf452f;
+  font-weight: 700;
+  -webkit-text-stroke: 0.55px rgba(207, 69, 47, 0.85);
+  text-shadow: 0 3px 16px rgba(17, 13, 10, 0.42);
+}
+
+.landing-page-body .hero-headline-italic {
+  font-weight: 400;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 2px 12px rgba(17, 13, 10, 0.35);
+}
+
+.landing-page-body .hero-headline .hand-stroke path {
+  stroke: #f3d2a2;
+  stroke-width: 3.8;
+  filter: drop-shadow(0 2px 6px rgba(17, 13, 10, 0.4));
+}
+
 /* =========================================================
    LANDING PAGE LUXURY MICRO-ANIMATIONS
    ========================================================= */
