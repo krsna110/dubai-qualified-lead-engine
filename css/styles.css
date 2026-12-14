@@ -4869,9 +4869,10 @@ select {
 }
 
 .landing-page-body .hero-headline-italic {
+  color: #e85b46;
   font-weight: 400;
   -webkit-text-stroke: 0;
-  text-shadow: 0 2px 12px rgba(17, 13, 10, 0.35);
+  text-shadow: 0 2px 14px rgba(17, 13, 10, 0.52);
 }
 
 .landing-page-body .hero-headline .hand-stroke path {
