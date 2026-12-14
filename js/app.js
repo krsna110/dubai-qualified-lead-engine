@@ -257,22 +257,46 @@
     const ghlBackdrop = document.getElementById('ghl-audit-backdrop');
     const ghlCloseBtn = document.getElementById('ghl-close-btn');
     const ghlFrameWrap = document.getElementById('ghl-modal-frame-wrap');
+    const ghlLoading = document.getElementById('ghl-loading');
     let ghlIframeMounted = false;
+
+    function mountGhlIframe() {
+      if (ghlIframeMounted || !ghlFrameWrap || !SITE_CONFIG.ghlBookingUrl) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = SITE_CONFIG.ghlBookingUrl;
+      iframe.title = 'Book Your 1-on-1 Free Lead Audit';
+      iframe.className = 'ghl-form-iframe';
+      iframe.loading = 'eager';
+      iframe.addEventListener('load', function () {
+        if (ghlLoading) ghlLoading.hidden = true;
+      });
+      ghlFrameWrap.appendChild(iframe);
+      ghlIframeMounted = true;
+    }
 
     function openGhlModal() {
       if (!ghlBackdrop || !ghlFrameWrap) return;
-      if (!ghlIframeMounted) {
-        const iframe = document.createElement('iframe');
-        iframe.src = SITE_CONFIG.ghlBookingUrl;
-        iframe.title = 'Book Your 1-on-1 Free Lead Audit';
-        iframe.className = 'ghl-form-iframe';
-        iframe.loading = 'eager';
-        ghlFrameWrap.appendChild(iframe);
-        ghlIframeMounted = true;
-      }
+      mountGhlIframe();
       ghlBackdrop.hidden = false;
       document.body.style.overflow = 'hidden';
       if (ghlCloseBtn) ghlCloseBtn.focus();
+    }
+
+    // Warm-mount the GoHighLevel booking widget in the background after initial page load
+    // so clicking any CTA opens the calendar instantly without waiting ~2.3s for GHL TTFB.
+    if (ghlFrameWrap && SITE_CONFIG.ghlBookingUrl) {
+      const schedulePreload = function () {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(mountGhlIframe, { timeout: 1500 });
+        } else {
+          window.setTimeout(mountGhlIframe, 800);
+        }
+      };
+      if (document.readyState === 'complete') {
+        schedulePreload();
+      } else {
+        window.addEventListener('load', schedulePreload, { once: true });
+      }
     }
 
     function closeGhlModal() {

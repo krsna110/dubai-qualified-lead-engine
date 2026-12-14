@@ -2105,6 +2105,7 @@ select {
 }
 
 .ghl-modal-frame-wrap {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
@@ -2115,7 +2116,37 @@ select {
   border: 1px solid var(--stone);
 }
 
+.ghl-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--taupe);
+  background: var(--white);
+  z-index: 1;
+}
+
+.ghl-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2.5px solid var(--sand);
+  border-top-color: var(--coral);
+  animation: ghlSpin 0.8s linear infinite;
+}
+
+@keyframes ghlSpin {
+  to { transform: rotate(360deg); }
+}
+
 .ghl-form-iframe {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
   border: 0;
