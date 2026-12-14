@@ -4814,6 +4814,14 @@ select {
   }
 }
 
+.landing-page-body .hero-eyebrow-pill {
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  font-size: 10px;
+  letter-spacing: 0.11em;
+}
+
 .landing-page-body .hero-headline {
   color: #fffaf2;
   font-weight: 700;
