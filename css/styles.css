@@ -4300,6 +4300,35 @@ select {
   }
 }
 
+.landing-page-body .btn-coral,
+.landing-page-body .skip-video-link,
+.landing-page-body .hero-main-cta.is-revealed + .skip-video-link {
+  background: #171715;
+  background-color: #171715;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 26px rgba(23, 23, 21, 0.22);
+  text-decoration: none;
+}
+
+.landing-page-body .btn-coral:hover:not(:disabled),
+.landing-page-body .skip-video-link:hover {
+  background: #29231f;
+  background-color: #29231f;
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(23, 23, 21, 0.28);
+}
+
+.landing-page-body .sticky-audit-btn {
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .landing-page-body .sticky-audit-btn {
+    width: auto;
+  }
+}
+
 .hp-field {
   position: absolute;
   left: -9999px;
