@@ -4323,6 +4323,85 @@ select {
   flex-shrink: 0;
 }
 
+/* Compact Converting Card in Hero (replaces VSL on landing page) */
+.hero-convert-card {
+  background: rgba(23, 23, 21, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  color: #f7f3ec;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+}
+
+.hero-convert-eyebrow {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #e8b49a;
+}
+
+.hero-convert-title {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.22;
+  font-weight: 400;
+  color: #ffffff;
+}
+
+.hero-convert-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #ede6da;
+}
+
+.hero-convert-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hero-convert-list li span:first-child {
+  color: var(--coral);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.hero-convert-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+
+.hero-convert-metrics strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.hero-convert-metrics span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cfc6b7;
+}
+
 @media (min-width: 640px) {
   .landing-page-body .sticky-audit-btn {
     width: auto;
