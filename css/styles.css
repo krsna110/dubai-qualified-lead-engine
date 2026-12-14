@@ -4869,10 +4869,21 @@ select {
 }
 
 .landing-page-body .hero-headline-italic {
-  color: #e85b46;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: 8px 20px;
+  border-radius: 10px;
+  background: rgba(23, 23, 21, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 91, 70, 0.42);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  color: #ff6b54;
   font-weight: 400;
   -webkit-text-stroke: 0;
-  text-shadow: 0 2px 14px rgba(17, 13, 10, 0.52);
+  text-shadow: none;
 }
 
 .landing-page-body .hero-headline .hand-stroke path {
