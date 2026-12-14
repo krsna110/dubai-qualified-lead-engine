@@ -4418,6 +4418,130 @@ select {
   }
 }
 
+/* =========================================================
+   LANDING PAGE LUXURY MICRO-ANIMATIONS
+   ========================================================= */
+.landing-page-body .hero-image-frame {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo), border-color 0.3s ease;
+  animation: lpFrameReveal 0.85s var(--ease-out-expo) both;
+}
+
+.landing-page-body .hero-image-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 48%, transparent 66%);
+  transform: translateX(-120%);
+  pointer-events: none;
+  animation: lpSheenSweep 6.5s 1.2s ease-in-out infinite;
+}
+
+.landing-page-body .hero-image-frame:hover {
+  transform: translateY(-4px) scale(1.008);
+  border-color: rgba(232, 91, 70, 0.55);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
+}
+
+.landing-page-body .btn-coral {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s var(--ease-out-expo), box-shadow 0.24s ease, background-color 0.22s ease;
+}
+
+.landing-page-body .btn-coral::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -80%;
+  width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  animation: lpCtaGlint 4.8s 1.5s ease-in-out infinite;
+}
+
+.landing-page-body .btn-coral:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.landing-page-body .btn-coral:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.landing-page-body .how-card,
+.landing-page-body .deliverable-item,
+.landing-page-body .proof-figure,
+.landing-page-body .hero-stat-pill {
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.25s ease;
+}
+
+.landing-page-body .how-card:hover,
+.landing-page-body .deliverable-item:hover,
+.landing-page-body .proof-figure:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 91, 70, 0.42);
+  box-shadow: 0 18px 36px rgba(41, 35, 31, 0.09);
+}
+
+.landing-page-body .hero-stat-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.landing-page-body .blueprint-step {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+}
+
+.landing-page-body .funnel-blueprint-card.is-visible .blueprint-step {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.landing-page-body .funnel-blueprint-card.is-visible .blueprint-step:nth-child(1) { transition-delay: 0.05s; }
+.landing-page-body .funnel-blueprint-card.is-visible .blueprint-step:nth-child(2) { transition-delay: 0.12s; }
+.landing-page-body .funnel-blueprint-card.is-visible .blueprint-step:nth-child(3) { transition-delay: 0.19s; }
+.landing-page-body .funnel-blueprint-card.is-visible .blueprint-step:nth-child(4) { transition-delay: 0.26s; }
+.landing-page-body .funnel-blueprint-card.is-visible .blueprint-step:nth-child(5) { transition-delay: 0.33s; }
+.landing-page-body .funnel-blueprint-card.is-visible .blueprint-step:nth-child(6) { transition-delay: 0.40s; }
+
+@keyframes lpFrameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lpSheenSweep {
+  0%, 72% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes lpCtaGlint {
+  0%, 68% { left: -80%; }
+  100% { left: 145%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page-body .hero-image-frame,
+  .landing-page-body .hero-image-frame::after,
+  .landing-page-body .btn-coral::after,
+  .landing-page-body .blueprint-step {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 .hp-field {
   position: absolute;
   left: -9999px;
