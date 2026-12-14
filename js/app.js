@@ -304,17 +304,14 @@
 
     const stickyBar = document.getElementById('sticky-audit-bar');
     if (stickyBar) {
-      const heroSection = document.querySelector('.section-hero');
       const bottomCta = document.querySelector('.section-closing .section-cta-center');
       function updateStickyBar() {
-        const heroBottom = heroSection ? heroSection.getBoundingClientRect().bottom : 520 - window.scrollY;
-        const pastHero = heroSection ? heroBottom < 120 : window.scrollY > 520;
         let nearBottom = false;
         if (bottomCta) {
           const r = bottomCta.getBoundingClientRect();
           nearBottom = r.top < window.innerHeight - 40 && r.bottom > 0;
         }
-        const show = pastHero && !nearBottom;
+        const show = !nearBottom;
         stickyBar.classList.toggle('is-hidden-near-form', !show);
         stickyBar.setAttribute('aria-hidden', show ? 'false' : 'true');
       }
